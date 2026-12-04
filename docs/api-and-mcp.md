@@ -43,12 +43,14 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 }
 ```
 
-### 3. 核心 MCP 工具分组
+### 3. 核心 MCP 工具分组（共 17 个工具）
 
-- **环境生命周期**：`profile_list`、`profile_create`、`profile_update`、`profile_delete`、`profile_start`、`profile_stop`、`profile_freeze`
-- **代理与模板**：`proxy_manage`（列表/新增/删除/测速）、`template_manage`（模板列表/按模板建环境）
-- **系统与局域网配置**：`system_manage`（状态、内核检查、局域网多网卡暴露配置）
-- **Agent Space 与页面操控**：`browser_spaces`、`browser_tabs`、`browser_navigate`、`browser_snapshot`、`browser_act`、`browser_batch`、`browser_eval`
+- **环境生命周期（7）**：`profile_list`、`profile_create`、`profile_update`、`profile_delete`、`profile_start`、`profile_stop`、`profile_freeze`
+- **代理与模板（2）**：`proxy_manage`（列表/新增/删除/测速）、`template_manage`（模板列表/按模板建环境/删除）
+- **系统与局域网配置（1）**：`system_manage`（状态、内核检查、指纹池、局域网多网卡暴露配置）
+- **Agent Space 与页面操控（7）**：`browser_spaces`、`browser_tabs`、`browser_navigate`、`browser_snapshot`、`browser_act`、`browser_batch`、`browser_eval`（支持 JS 求值与 `mode="screenshot"` Base64 PNG 截图）
+
+> 推荐低 Token 调用链路：`profile_list` → `profile_start` → `browser_spaces(action="create", reuse=true)` → `browser_navigate` → `browser_snapshot` → `browser_act` / `browser_batch`（支持直接传 `profile_id`，无需手动建池）。
 
 ---
 

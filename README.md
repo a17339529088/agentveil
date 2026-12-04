@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.1.0](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0) · [快速上手](docs/quick-start.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.2.0](https://github.com/a17339529088/agentveil/releases/tag/v2.2.0) · [快速上手](docs/quick-start.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -24,29 +24,29 @@
 
 ---
 
-## 下载与校验（v2.1.0 · Windows x64）
+## 下载与校验（v2.2.0 · Windows x64）
 
-所有正式交付包均托管在 [GitHub Releases (`v2.1.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0)：
+所有正式交付包均托管在 [GitHub Releases (`v2.2.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.2.0)：
 
 | 交付包 | 适用场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.1.0-win64.exe` | **推荐**。包含管理器 + Chromium 153 内核，双击安装即用 | 365 MB | `a36f53f3804d1688128323c5e62e8d970abd78e0ba9047b73051522a24579df2` |
-| **管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.1.0-win64.zip` | 免安装解压即用（适合已有内核或自定义目录部署） | 108 MB | `487d442caa0290c2771f6a35074950e1d1f786987f2b734fe4cca95f4f274deb` |
-| **独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.1.0-win64.zip` | 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 242 MB | `4eb8bf8eda3a7d905b5c0791756d07d23257085d5b765f32372f154a12c227be` |
+| **一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.2.0-win64.exe` | **推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版 `v2.1.0`，保留全部环境与代理配置） | 359 MB | `92cf083136b5c9f6d2b5f7173462266f4cae37b6de919511f8044f1d590e6e6c` |
+| **管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.2.0-win64.zip` | 免安装解压即用（适合已有内核或自定义目录部署） | 114 MB | `aed2275cfbf9417ce29b71e7163f7c8c7fbec3cdc7644ca0d0b997f9e409f6a2` |
+| **独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.2.0-win64.zip` | 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 229 MB | `cdb485a90da50052cd90a29367438257bcb1e2bbe7df2154e97013b2d1f1f021` |
 
-> **说明**：本仓库现已正式启用新品牌名 **AgentVeil（智帷浏览器）**；`v2.1.0` 归档安装包沿用发版时文件名，下一正式版起将全面切换为 `AgentVeil-*` 命名。
+> **说明**：安装 `v2.2.0` 一键安装包时会自动识别并平滑覆盖 `v2.1.0` 旧版本，已创建的 Profile、代理、Cookie 与授权状态均完整保留。
 
 Windows PowerShell 校验示例：
 
 ```powershell
-Get-FileHash .\CloakBrowserManager-Go-Setup-v2.1.0-win64.exe -Algorithm SHA256
+Get-FileHash .\CloakBrowserManager-Go-Setup-v2.2.0-win64.exe -Algorithm SHA256
 ```
 
 ---
 
 ## 3 步快速开始
 
-1. **安装**：从 [Releases v2.1.0](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0) 下载一键安装包并完成安装。
+1. **安装**：从 [Releases v2.2.0](https://github.com/a17339529088/agentveil/releases/tag/v2.2.0) 下载一键安装包并完成安装。
 2. **创建并启动环境**：打开管理器，新建 Profile（可按需配置代理、系统环境、分辨率与缩放），点击**启动**。
 3. **接入自动化或 AI**：
    - 接入 **Playwright / Puppeteer**：阅读 [独立内核对接指南](docs/kernel-cli.md)

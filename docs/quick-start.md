@@ -14,13 +14,13 @@
 
 ### 方式一：一键安装包（推荐）
 
-1. 前往 [Releases v2.1.0](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0) 下载 `CloakBrowserManager-Go-Setup-v2.1.0-win64.exe`。
-2. 双击运行安装向导，选择安装目录（无需管理员权限，默认安装在当前用户目录）。
+1. 前往 [Releases v2.2.0](https://github.com/a17339529088/agentveil/releases/tag/v2.2.0) 下载 `CloakBrowserManager-Go-Setup-v2.2.0-win64.exe`。
+2. 双击运行安装向导，选择安装目录（无需管理员权限，默认安装在当前用户目录；若本机已安装旧版 `v2.1.0`，将自动覆盖升级并保留全部环境与代理配置）。
 3. 安装完成后，从桌面快捷方式或开始菜单启动管理器。
 
 ### 方式二：绿色便携包
 
-1. 下载管理器绿色包 `CloakBrowserManager-Go-Manager-v2.1.0-win64.zip` 与独立内核包 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.1.0-win64.zip`。
+1. 下载管理器绿色包 `CloakBrowserManager-Go-Manager-v2.2.0-win64.zip` 与独立内核包 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.2.0-win64.zip`。
 2. 解压管理器到目标目录，并在管理器「内核设置」中指定解压后的内核 `chrome.exe` 路径即可。
 
 ---

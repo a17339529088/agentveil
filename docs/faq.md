@@ -4,7 +4,7 @@
 
 ### 1. Windows 安装时提示“未知发布者”或杀毒软件拦截怎么办？
 安装包尚未接入商业 EV 代码签名证书，Windows SmartScreen 可能会弹出常规提醒：
-- 请先对照 [首页 SHA256 校验值](../README.md#下载与校验v210--windows-x64) 核验文件完整性；
+- 请先对照 [首页 SHA256 校验值](../README.md#下载与校验v220--windows-x64) 核验文件完整性；
 - 确认哈希一致后，点击「更多信息」→「仍要运行」即可正常安装。
 
 ### 2. 如何同时启动多个互不遮盖的可视化窗口？
@@ -24,6 +24,12 @@
 ---
 
 ## 更新日志（Changelog）
+
+### v2.2.0
+- **干净官方基线 Chromium 153.0.8010.27 内核**：基于干净官方 153 基线重构指纹与渲染隔离补丁（UA-CH 153 版本一致、WebGL/WebGPU、Audio/Font/ClientRects/MeasureText/Canvas Readback 全面校准），显著降低风控异常分；
+- **MCP 全链路闭环与 17 工具收口**：支持直接传 `profile_id` 操控 `browser_spaces` / `browser_tabs` / `browser_navigate` / `browser_snapshot` / `browser_act` / `browser_batch` / `browser_eval`；
+- **标准 CDP Snapshot 自动降级**：`browser_snapshot` 支持 `only_within_viewport` / `full_page` / `subtree` 及 `interactive` / `viewport` / `full` 别名，自动兼容标准 Chromium AXTree；`browser_eval(mode="screenshot")` 返回规范 Base64 PNG；
+- **平滑覆盖升级**：全新品牌图标，一键安装包自动覆盖旧版 `v2.1.0` 并保留全部 Profile、代理与授权配置。
 
 ### v2.1.0
 - **内核升级**：内置 Chromium `153.0.8010.27` 正式版内核，内置 19 个 Google 网络语音；
