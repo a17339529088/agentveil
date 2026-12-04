@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.1.0](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0) · [快速上手](docs/quick-start.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md)
+[立即下载 v2.1.0](https://github.com/a17339529088/agentveil/releases/tag/v2.1.0) · [快速上手](docs/quick-start.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -63,9 +63,10 @@ Get-FileHash .\CloakBrowserManager-Go-Setup-v2.1.0-win64.exe -Algorithm SHA256
 
 ---
 
-## 试用授权与商务合作
+## 交流群与试用授权
 
 本仓库仅用于公开发布安装包与对外对接文档（只读）。
 
-如需**企业试用授权、批量部署支持或定制需求**，欢迎联系我们：
-- **联系渠道**：<!-- 在此填写你的微信号 / 邮箱 / Telegram / 官网链接 --> *（待补充联系方式）*
+如需**技术交流、获取试用授权、企业批量部署或定制支持**，欢迎加入官方交流群：
+
+- **QQ 交流群【指纹】**：[点击直接加入群聊](https://qm.qq.com/q/fYVnZzDIuO)（`https://qm.qq.com/q/fYVnZzDIuO`）
