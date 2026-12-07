@@ -59,6 +59,26 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 - **AI 使用时自动显示页内鼠标指针**：AI 执行点击、长按、悬停、拖拽、滚动或坐标移动时，页面会自动挂载非交互式悬浮光标（`closed Shadow DOM` + `pointer-events: none`，带按下波纹与 `≥450ms` 金色「长按」状态），既方便人工实时观察 AI 正在操作哪里，又不会拦截用户自己的点击。
 - **长页面自动居中滚动 + 默认 `ref` 转坐标**：点击视口外的 `ref` 时，管理器自动将其居中滚入屏幕（避开顶部/底部固定导航栏），校验可见性后自动转视口坐标点击（MCP 默认 `force=true` 穿透装饰性兄弟蒙层，不再误报 `409 TARGET_OCCLUDED`），并返回实际点击坐标 `(x, y)`；不传 `ref` 调用 `scroll` 时默认以当前页面正中心滚动并返回 `scroll_y` / `remaining_y`。
 - **完整鼠标能力**：`button` 支持 `left` / `right` / `middle`；`hold_ms` 支持 `0..10000` 毫秒长按；`drag` 支持元素拖拽与 `x, y -> to_x, to_y` 坐标滑块拖拽。
+- **单环境严格串行排队**：管理器对同一 Profile 的写操作（`browser_act` / `browser_batch` / `browser_navigate`）强制按顺序排队执行，避免 AI 并发调用导致步骤穿插乱点，同时不同 Profile 之间保持完全并发。
+
+### 5. AI 自动化环境推荐参考配置（`profile_create` 开启 `recommended: true` 自动应用）
+
+```json
+{
+  "name": "ai-worker-01",
+  "os": "windows",
+  "proxy": "http://user:pass@residential-proxy:port",
+  "geoip": true,
+  "humanize": true,
+  "human_preset": "default",
+  "show_automation_cursor": true,
+  "stealth_js": false,
+  "webrtc_mode": "proxy",
+  "same_vendor_gpu": true
+}
+```
+
+> **防关联与低风控要点**：① `stealth_js: false`（内核已在 C++ 原生隐藏自动化，无需额外 JS 注入）；② `geoip: true` 自动匹配代理 IP 城市时区，消除 `timezone_mismatch`；③ 建议「一环境一独立住宅代理 + 长期复用固定 Profile」，避免同一出口 IP 短时间反复新建空白环境。
 
 ---
 
