@@ -43,20 +43,22 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 }
 ```
 
-### 3. 核心 MCP 工具分组（共 19 个工具）
+### 3. 核心 MCP 工具分组（共 20 个工具）
 
 - **环境生命周期（7）**：`profile_list`、`profile_create`（内置暴露 `humanize`、`human_preset`、`show_automation_cursor`、`automation_cursor_color`、`stealth_js`、`webrtc_mode`、`color_scheme`、`incognito_mode`、`clipboard_sync`、`geoip`、`block_images`、`virtual_camera_enabled`、`net_sniff_enabled` 等全部常用开关）、`profile_update`、`profile_delete`、`profile_start`、`profile_stop`、`profile_freeze`
 - **代理与模板（2）**：`proxy_manage`（列表/新增/删除/测速）、`template_manage`（模板列表/按模板建环境/删除）
 - **系统与局域网配置（1）**：`system_manage`（状态、内核检查、指纹池、局域网多网卡暴露配置）
-- **Agent Space 与页面操控（9）**：`browser_spaces`、`browser_tabs`、`browser_navigate`、`browser_snapshot`、`browser_act`（支持元素操作 `click`/`double_click`/`fill`/`hover`/`scroll`/`press`/`check`/`uncheck`/`drag`/`upload` 以及坐标级 `mouse_move`/`click_at`）、`browser_batch`、`browser_eval`（支持 JS 求值与 `mode="screenshot"` Base64 PNG 截图）、`browser_network`（开启/读取/停止页面网络抓包）、`browser_downloads`（列出/触发/监听/取消下载任务）
+- **Agent Space 与页面操控（10）**：`browser_spaces`、`browser_tabs`、`browser_navigate`、`browser_snapshot`、`browser_act`（支持元素与坐标操作：`click`/`double_click`/`fill`/`hover`/`scroll`/`press`/`check`/`uncheck`/`drag`/`upload`/`mouse_move`/`click_at`，支持左/右/中键 `button`、长按 `hold_ms`、坐标拖拽 `x,y -> to_x,to_y` 与默认 `force=true` 自动转坐标）、`browser_batch`、`browser_eval`（仅用于读取/提取数据或 `mode="screenshot"` 截图）、`browser_network`（开启/读取/停止页面网络抓包）、`browser_console`（枚举页面与扩展 `service_worker` 并读取 console/异常日志）、`browser_downloads`（列出/触发/监听/取消下载任务）
 
 > 推荐低 Token 调用链路：`profile_list` → `profile_start` → `browser_spaces(action="create", reuse=true)` → `browser_navigate` → `browser_snapshot` → `browser_act` / `browser_batch`（支持直接传 `profile_id`，无需手动建池）。
 
-### 4. 页内鼠标拟人轨迹与不干扰用户的 AI 光标
+### 4. 页内鼠标拟人轨迹、不干扰用户的 AI 光标与真实鼠标优先原则
 
+- **真实鼠标优先**：凡是能通过 `browser_act` / `browser_batch` 鼠标操作完成的点击、悬停、右键、长按、拖拽与滚动，**请勿使用 `browser_eval` 里的 JS `el.click()` 模拟点击**，以确保触发真实 `isTrusted` 指针事件、内核贝塞尔轨迹与页内光标可视化。
 - **不抢系统鼠标与窗口焦点**：`browser_act` / `browser_batch` 全程通过浏览器内核 CDP 页内事件驱动，**绝不调用操作系统鼠标 API，也不强制置顶窗口**，用户在电脑上正常操作其他软件完全不受影响。
-- **AI 使用时自动显示页内鼠标指针**：AI 执行点击、悬停、拖拽、滚动或坐标移动时，页面会自动挂载非交互式悬浮光标（`closed Shadow DOM` + `pointer-events: none`，带按下波纹与长按状态），既方便人工实时观察 AI 正在点哪里，又不会拦截用户自己的点击。
-- **内核级贝塞尔鼠标轨迹**：通过 `profile_create` 创建环境时（默认 `recommended=true`）会自动开启 `humanize: true`（`human_preset: "default"`，可选 `"careful"` 更慢更谨慎）和 `show_automation_cursor: true`。开启后，所有 `click`、`double_click`、`check`、`uncheck`、`hover`、`mouse_move`、`click_at` 都会自动先沿内核贝塞尔曲线平滑移动再执行点击；针对 Canvas/滑块等无 DOM 引用的区域，可直接调用 `browser_act(action="mouse_move"|"click_at", x=..., y=...)`。
+- **AI 使用时自动显示页内鼠标指针**：AI 执行点击、长按、悬停、拖拽、滚动或坐标移动时，页面会自动挂载非交互式悬浮光标（`closed Shadow DOM` + `pointer-events: none`，带按下波纹与 `≥450ms` 金色「长按」状态），既方便人工实时观察 AI 正在操作哪里，又不会拦截用户自己的点击。
+- **长页面自动居中滚动 + 默认 `ref` 转坐标**：点击视口外的 `ref` 时，管理器自动将其居中滚入屏幕（避开顶部/底部固定导航栏），校验可见性后自动转视口坐标点击（MCP 默认 `force=true` 穿透装饰性兄弟蒙层，不再误报 `409 TARGET_OCCLUDED`），并返回实际点击坐标 `(x, y)`；不传 `ref` 调用 `scroll` 时默认以当前页面正中心滚动并返回 `scroll_y` / `remaining_y`。
+- **完整鼠标能力**：`button` 支持 `left` / `right` / `middle`；`hold_ms` 支持 `0..10000` 毫秒长按；`drag` 支持元素拖拽与 `x, y -> to_x, to_y` 坐标滑块拖拽。
 
 ---
 
