@@ -30,8 +30,8 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.0-win64.exe` | **Windows 推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `1b74b0e731d757a3167df62db3b5f98606f5a1bff9116d8cb1a6c32db59c68cb` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.0-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `3c682a416a56a667dacb53754c8978108e750c8f261ea471b7dcb93ebfa0c5ff` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.0-win64.exe` | **Windows 推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `c5d4998a4d963d4f86ddc29e1af0012b2e7f85d4ce562045b445e0a4203a346f` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.0-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `b485046c32cc491fc38802899f9ba2c9c74db18408b87dbf21d7ea4c7162edf9` |
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-win64.zip` | Windows 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 219 MB | `2f95b6c8339847d828506a0b742b57752da7e34804a8306777ddb8cd9d74a1c8` |
 | **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-x64.tar.gz` | Linux x86_64 通用内核（适配 Ubuntu / Debian / Rocky / Docker） | 176 MB | `dbc343842a3933f16d12450d95b60e72add6b0186a761e94750b61fa428ed75d` |
 | **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.0-linux-amd64` | Linux x86_64 裸机无桌面管理器（自带 WebUI / API / MCP） | 17 MB | `5a396b73bfd5bc158c7d4a28684d3426a3f46907b68490263c0764d03e157bd2` |
