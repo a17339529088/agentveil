@@ -11,20 +11,20 @@ AgentVeil Linux 版采用**管理器与浏览器内核解耦**架构：
 ### 1. 导入对应架构的离线镜像包
 ```bash
 # x86_64 服务器
-docker load -i agentveil-manager-v2.2.8-linux-amd64.tar
+docker load -i agentveil-manager-v2.3.0-linux-amd64.tar
 
 # ARM64 服务器（如 AWS Graviton / Oracle ARM / 树莓派 / 国产 ARM 服务器）
-docker load -i agentveil-manager-v2.2.8-linux-arm64.tar
+docker load -i agentveil-manager-v2.3.0-linux-arm64.tar
 ```
 
 ### 2. 解压独立内核包到宿主机目录
 ```bash
 mkdir -p ./browser ./data
-tar -xzf CloakBrowser-Kernel-Chromium-153.0.8010.27-linux-x64.tar.gz -C ./
+tar -xzf CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-x64.tar.gz -C ./
 # 解压后确认存在 ./browser/chrome
 ```
 
-### 3. 启动容器（内置 `Xvfb` 虚拟屏幕 + 可选 `noVNC` 网页看屏）
+### 3. 启动容器（内置虚拟屏幕 + 可选网页看屏，无物理显卡也可直接运行）
 ```bash
 docker run -d \
   --name agentveil \
@@ -35,12 +35,11 @@ docker run -d \
   -e ENABLE_NOVNC=1 \
   -e SCREEN_RESOLUTION=1920x1080x24 \
   -e MANAGER_LISTEN=0.0.0.0:18817 \
-  -e CLOAK_LICENSE_FILE=/data/license.key \
   -v "$(pwd)/browser:/app/browser:ro" \
   -v "$(pwd)/data:/data" \
-  agentveil/manager:v2.2.8-amd64
+  agentveil/manager:v2.3.0-amd64
 ```
-*(ARM64 服务器将最后一行镜像名改为 `agentveil/manager:v2.2.8-arm64`；若不需要网页看屏，将 `ENABLE_NOVNC=0` 即可省资源。)*
+*(ARM64 服务器将最后一行镜像名改为 `agentveil/manager:v2.3.0-arm64`；若不需要网页看屏，将 `ENABLE_NOVNC=0` 即可省资源。)*
 
 ### 4. 访问入口
 - **管理器 WebUI**：`http://<服务器IP>:18817`
@@ -68,22 +67,22 @@ docker run -d \
 
 ### 2. 解压内核与管理器
 ```bash
-mkdir -p /opt/agentveil && cd /opt/agentveil
-tar -xzf CloakBrowser-Kernel-Chromium-153.0.8010.27-linux-x64.tar.gz
-chmod +x ./CloakBrowserManager-Go-linux-amd64 ./browser/chrome
+mkdir -p /opt/agentveil/data && cd /opt/agentveil
+tar -xzf CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-x64.tar.gz
+chmod +x ./CloakBrowserManager-Go-v2.3.0-linux-amd64 ./browser/chrome
 ```
 
-### 3. 启动管理器（无桌面服务器配合 `xvfb-run`）
+### 3. 启动管理器（无桌面服务器配合 `Xvfb`）
 ```bash
 # 后台启动虚拟显示 :99
 Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp &
 
 # 启动无头管理器（WebUI + API + MCP）
 DISPLAY=:99 \
-CLOAK_LICENSE_FILE=/opt/agentveil/data/license.key \
-./CloakBrowserManager-Go-linux-amd64 \
-  --listen 0.0.0.0:18817 \
-  --browser-dir /opt/agentveil/browser
+./CloakBrowserManager-Go-v2.3.0-linux-amd64 \
+  --no-ui \
+  --data-dir /opt/agentveil/data \
+  --listen 0.0.0.0:18817
 ```
 
 > **无桌面排查画面**：如需临时查看远程浏览器界面，可在宿主机装 `x11vnc + novnc` 挂载到 `:99`，平时不看画面时零内存占用。
@@ -92,13 +91,8 @@ CLOAK_LICENSE_FILE=/opt/agentveil/data/license.key \
 
 ## Linux 激活方式
 
-1. **WebUI 激活（推荐）**：打开 `http://<服务器IP>:18817`，在设置/激活页粘贴激活码并提交。管理器会自动读取 `/etc/machine-id` 绑定设备，将凭证原子写入 `license.key`，并在启动每个 Chromium 内核进程时自动通过 `LOCALCHROMIUM_LICENSE` 注入。
-2. **命令行 / 独立内核直连激活**：
-   ```bash
-   export LOCALCHROMIUM_LICENSE="<你的激活凭证>"
-   # 或指定文件路径：
-   export CLOAK_LICENSE_FILE="/opt/agentveil/data/license.key"
-   ```
+1. **WebUI 激活（推荐）**：打开 `http://<服务器IP>:18817`，在激活页面粘贴授权码并提交即可完成激活。
+2. **文件部署激活**：直接将 `license.key` 放到挂载的 `./data/`（或内核所在 `./browser/`）目录下，重启浏览器即可生效。
 
 ---
 
