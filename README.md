@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.3.0](https://github.com/a17339529088/agentveil/releases/tag/v2.3.0) · [快速上手](docs/quick-start.md) · [Linux & Docker 部署](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.3.1](https://github.com/a17339529088/agentveil/releases/tag/v2.3.1) · [快速上手](docs/quick-start.md) · [Linux & Docker 部署](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -21,40 +21,41 @@
 - **原生 AI MCP 支持（极省 Token）**：管理器内置标准 MCP Server，支持本机 **stdio** 与局域网/公网 **Streamable HTTP（`/mcp`）** 两种模式，可直接接入 Cursor、Claude Desktop、Antigravity、OpenClaw 等主流 AI 客户端。
 - **更真实的交互体验**：支持更自然的鼠标与键盘自动化交互，以及跨 iframe 的可视化光标提示，便于人工观察与随时接管。
 - **多环境独立隔离**：每个 Profile 拥有独立的缓存目录、Cookie、代理、设备环境、窗口缩放与平铺布局，支持一键冻结页面与人工接管。
-- **WebRTC / DNS 防泄露与核心指纹隔离**：默认开启 WebRTC 防泄露（Windows `v2.3.0` 支持配置代理后自动匹配代理出口公网 IP，同时保留 TURN 中继兼容真实音视频通话）、SOCKS5/SOCKS4 代理自动防本地 DNS 泄露，以及默认 `canvas,audio` 确定性哈希隔离。
+- **WebRTC / DNS 防泄露与核心指纹隔离**：默认开启 WebRTC 防泄露（Windows 支持配置代理后自动匹配代理出口公网 IP，同时保留 TURN 中继兼容真实音视频通话）、SOCKS5/SOCKS4 代理自动防本地 DNS 泄露，以及默认 `canvas,audio` 确定性哈希隔离。
+- **云电脑 / 无独显环境开箱适配（`v2.3.1` 新增）**：管理器自动识别宿主机硬件环境——物理机与无独显云电脑/虚拟机分别应用最稳推荐方案，云电脑自动启用图形渲染兜底与 WebGPU 适配器一致性支持，无需手动配置启动参数。
 
 ---
 
-## 下载与校验（v2.3.0 · Windows x64 / Linux x64 / Docker）
+## 下载与校验（Windows x64 `v2.3.1` · Linux / Docker `v2.3.0`）
 
-所有正式交付包均托管在 [GitHub Releases (`v2.3.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.3.0)：
+所有正式交付包均托管在 GitHub Releases（Windows 最新版见 [Releases (`v2.3.1`)](https://github.com/a17339529088/agentveil/releases/tag/v2.3.1)，Linux / Docker 交付包见 [Releases (`v2.3.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.3.0)）：
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.0-win64.exe` | **Windows 推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `3ede7989116dcc0604e9903bd697202d24ddbaf11e8c6cc8148d4c843b1be6f8` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.0-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `c6b80bcd661c29e3775a9e005672ba093bc7770c6432eff7430255728c1e2916` |
-| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-win64.zip` | Windows 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 219 MB | `7598f4b148948b24028aefcb3ec93100027488fca8886004c8ac49d7ebcdf359` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.1-win64.exe` | **Windows 推荐（v2.3.1）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `ef461d05c832941b77abe55e16f09113599baa45afb6c6f4b23559713755c5423` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.1-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `028d5e2c646f1da90641b029923b86b6460ee9a2712a1d8ba5aa17ec824aa692b` |
+| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.1-win64.zip` | Windows 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 219 MB | `28d559c825b2b849647fb8f88c0b94beea44e438ed1225dfa9b075f16fcdfa22` |
 | **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-x64.tar.gz` | Linux x86_64 通用内核（适配 Ubuntu / Debian / Rocky / Docker） | 177 MB | `d138b5368c3d5a71f123d2f0a48b412911cda8c6932c0d6312101b3bb2180bca` |
 | **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.0-linux-amd64` | Linux x86_64 裸机无桌面管理器（自带 WebUI / API / MCP） | 17 MB | `3324c3175e086241cad32056b893cb8216f3275af5c5044a2225f458c9362be9` |
 | **Linux Docker 离线镜像（amd64）**<br>`agentveil-manager-v2.3.0-linux-amd64.tar` | x86_64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 323 MB | `4a432534de07c74f2b13c3dcd475667fcfd8b3dcdca8db52fe876145a43d3507` |
 | **Linux Docker 离线镜像（arm64）**<br>`agentveil-manager-v2.3.0-linux-arm64.tar` | ARM64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 316 MB | `f54a0b0d08207ca0f195ce28dd5e849c85980a7bc94e4085f67bd1839eb0d757` |
 
 > **说明**：
-> - 安装 `v2.3.0` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留。
-> - **防泄露与加噪说明**：新版默认启用 `webrtc_mode: "proxy"`（Windows 自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**升级前已创建的旧 Profile** 自动获得 WebRTC 与 DNS 防泄露，如需开启核心指纹加噪，编辑 Profile 将 `enable_fp_noise` 设为 `canvas,audio` 即可；无独显云电脑建议将 GPU 模式设为 `free`。
-> - Linux ARM64 内核与 Android ARM64 客户端将随后补充上传至本版本 Release。
+> - 安装 `v2.3.1` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留。
+> - **防泄露与云电脑适配说明**：新版默认启用 `webrtc_mode: "proxy"`（Windows 自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**一键推荐配置**会根据宿主机硬件自动选择最稳方案（物理机优先 `host`，无独显云电脑/VM 自动 `free` 并启用图形渲染与 WebGPU 兜底）。
+> - Linux ARM64 内核与 Android ARM64 客户端将随后补充上传。
 
 Windows PowerShell 校验示例：
 
 ```powershell
-Get-FileHash .\CloakBrowserManager-Go-Setup-v2.3.0-win64.exe -Algorithm SHA256
+Get-FileHash .\CloakBrowserManager-Go-Setup-v2.3.1-win64.exe -Algorithm SHA256
 ```
 
 ---
 
 ## 3 步快速开始
 
-1. **安装**：从 [Releases v2.3.0](https://github.com/a17339529088/agentveil/releases/tag/v2.3.0) 下载对应平台安装包并完成部署（Linux / Docker 详见 [Linux & Docker 部署指南](docs/linux-deploy.md)）。
+1. **安装**：从 [Releases v2.3.1](https://github.com/a17339529088/agentveil/releases/tag/v2.3.1)（Windows）或 [Releases v2.3.0](https://github.com/a17339529088/agentveil/releases/tag/v2.3.0)（Linux / Docker）下载对应平台安装包并完成部署（Linux / Docker 详见 [Linux & Docker 部署指南](docs/linux-deploy.md)）。
 2. **创建并启动环境**：打开管理器，新建 Profile（可按需配置代理、系统环境、分辨率与缩放），点击**启动**。
 3. **接入自动化或 AI**：
    - 接入 **Playwright / Puppeteer**：阅读 [独立内核对接指南](docs/kernel-cli.md)
