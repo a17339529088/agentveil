@@ -45,7 +45,7 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 
 ### 3. 核心 MCP 工具分组（共 20 个工具）
 
-- **环境生命周期（7）**：`profile_list`、`profile_create`（内置暴露 `humanize`、`human_preset`、`show_automation_cursor`、`automation_cursor_color`、`stealth_js`、`webrtc_mode`、`color_scheme`、`incognito_mode`、`clipboard_sync`、`geoip`、`block_images`、`virtual_camera_enabled`、`net_sniff_enabled` 等全部常用开关）、`profile_update`、`profile_delete`、`profile_start`、`profile_stop`、`profile_freeze`
+- **环境生命周期（7）**：`profile_list`、`profile_create`（内置暴露 `humanize`、`human_preset`、`show_automation_cursor`、`automation_cursor_color`、`stealth_js`、`webrtc_mode`、`enable_fp_noise`、`fp_canvas_noise_amplitude`、`fingerprint_seed`、`device_gpu_spoof_mode`、`color_scheme`、`incognito_mode`、`clipboard_sync`、`geoip`、`block_images`、`virtual_camera_enabled`、`net_sniff_enabled` 等全部常用开关）、`profile_update`、`profile_delete`、`profile_start`、`profile_stop`、`profile_freeze`
 - **代理与模板（2）**：`proxy_manage`（列表/新增/删除/测速）、`template_manage`（模板列表/按模板建环境/删除）
 - **系统与局域网配置（1）**：`system_manage`（状态、内核检查、指纹池、局域网多网卡暴露配置）
 - **Agent Space 与页面操控（10）**：`browser_spaces`、`browser_tabs`、`browser_navigate`、`browser_snapshot`、`browser_act`（支持元素与坐标操作：`click`/`double_click`/`fill`/`hover`/`scroll`/`press`/`check`/`uncheck`/`drag`/`upload`/`mouse_move`/`click_at`，支持左/右/中键 `button`、长按 `hold_ms`、坐标拖拽 `x,y -> to_x,to_y` 与默认 `force=true` 自动转坐标）、`browser_batch`、`browser_eval`（仅用于读取/提取数据或 `mode="screenshot"` 截图）、`browser_network`（开启/读取/停止页面网络抓包）、`browser_console`（枚举页面与扩展 `service_worker` 并读取 console/异常日志）、`browser_downloads`（列出/触发/监听/取消下载任务）
@@ -74,11 +74,22 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
   "show_automation_cursor": true,
   "stealth_js": false,
   "webrtc_mode": "proxy",
+  "enable_fp_noise": "canvas,audio",
+  "fp_canvas_noise_amplitude": 2,
+  "device_gpu_spoof_mode": "host",
   "same_vendor_gpu": true
 }
 ```
 
-> **防关联与低风控要点**：① `stealth_js: false`（内核已在 C++ 原生隐藏自动化，无需额外 JS 注入）；② `geoip: true` 自动匹配代理 IP 城市时区，消除 `timezone_mismatch`；③ 建议「一环境一独立住宅代理 + 长期复用固定 Profile」，避免同一出口 IP 短时间反复新建空白环境。
+> **防泄露与低风控要点**：
+> 1. **WebRTC 防泄露与代理 IP 匹配（`webrtc_mode`）**：
+>    - `proxy`（默认推荐）：严格禁止非代理 UDP 流量，防止真实 IP 泄露；在 Windows `v2.3.0` 内核下，配置代理后会自动匹配代理出口公网 IP 并隐藏真实局域网 IP，同时保留 TURN 中继通道，真实音视频通话可正常使用且不暴露真实 IP；
+>    - `disable`：仅禁止非代理 UDP 流量，不返回公网候选地址；
+>    - `real`：不做限制（仅适合直连或自检场景）。
+> 2. **SOCKS 代理自动防 DNS 泄露**：当 Profile 配置 `socks5://`、`socks5h://` 或 `socks4://` 代理时，管理器会自动强制域名解析走代理通道，避免本地 DNS 泄露（未配置代理的直连环境则正常使用系统网络）。
+> 3. **Canvas / WebGL / Audio 哈希隔离（`enable_fp_noise`）**：默认推荐 `"canvas,audio"`（`recommended: true` 自动启用），配合每个环境独立的 `fingerprint_seed`，可让不同环境的 Canvas、WebGL 读回与 Audio 哈希稳定隔离。旧版本创建的存量 Profile 可通过 `profile_update` 补充开启。
+> 4. **GPU 模式（`device_gpu_spoof_mode`）**：物理独显机器建议保持默认 `"host"`（避免硬件能力不一致触发风控异常）；若在**无独立显卡的云电脑/虚拟机**上运行，建议切为 `"free"` 以避免暴露软件渲染器名称。
+> 5. **常规最佳实践**：① `stealth_js: false`；② `geoip: true` 自动匹配代理 IP 时区；③ 建议「一环境一独立住宅代理 + 长期复用固定 Profile」，并保持 Profile 系统类型与宿主机一致。
 
 ---
 

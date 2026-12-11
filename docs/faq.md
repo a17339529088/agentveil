@@ -21,9 +21,21 @@
 ### 4. Playwright 连接后脚本退出把浏览器关了怎么办？
 使用 `connect_over_cdp` 连接外部已启动浏览器时，脚本结束**不要调用 `browser.close()`**（Puppeteer 请用 `browser.disconnect()`），即可保持浏览器窗口与登录态继续运行。
 
+### 5. WebRTC、DNS 防泄露与 Canvas / WebGL / Audio 哈希隔离如何配置？
+- **WebRTC**：保持默认 `webrtc_mode: "proxy"` 并为 Profile 配置代理即可自动防泄露；Windows `v2.3.0` 起支持自动匹配代理出口公网 IP，并保留 TURN 中继以兼容真实音视频通话。如需完全关闭候选地址可改为 `"disable"`。
+- **DNS 防泄露**：配置 `http://` / `https://` / `socks5://` / `socks5h://` 代理后管理器会自动防止本地 DNS 泄露；若未配置 Profile 代理，浏览器直连宿主机网络则遵循系统 DNS。
+- **Canvas / WebGL / Audio 哈希隔离**：新版新建环境（桌面端、WebUI 与 MCP `recommended: true`）默认开启 `enable_fp_noise: "canvas,audio"`，不同 `fingerprint_seed` 的环境哈希独立且稳定；老版本创建的存量环境可在编辑 Profile 时手动设为 `canvas,audio`。
+- **无独显云电脑提示虚拟机**：实体机建议 `device_gpu_spoof_mode` 保持默认 `host`；无独立显卡的云电脑建议改为 `free` 并搭配住宅代理与常见桌面分辨率（如 `1920x1080`）。
+
 ---
 
 ## 更新日志（Changelog）
+
+### v2.3.0
+- **跨平台与 Docker 交付**：同步提供 Windows x64、Linux x64 独立内核、Linux 无桌面管理器与 Docker 多架构（`amd64` / `arm64`）离线镜像。
+- **WebRTC 与 DNS 防泄露升级**：修正 WebRTC 强制策略参数，新增 SOCKS 代理自动防 DNS 泄露；Windows 内核新增代理出口 IP 自动匹配能力（同时保留 TURN 中继音视频通话且不泄露真实 IP）。
+- **指纹加噪与 MCP 体验完善**：桌面端、WebUI 与 MCP `profile_create` 默认启用 `canvas,audio` 哈希隔离，并在 MCP 工具描述与技能文档中完整补充防泄露与环境配置说明。
+- **自然交互与可视化光标**：优化鼠标与键盘自动化交互，新增跨 iframe 可视化光标提示。
 
 ### v2.2.1
 - **新建/复制环境代理池体验修复**：打开「新建/编辑 Profile」时默认展开「基础与运行」与「网络与代理（含代理池）」分组；修复「复制环境」未自动拉取代理池列表的问题；改为代理列表与代理池并行加载并在空池时给出明确引导文案。
