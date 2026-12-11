@@ -30,13 +30,13 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.0-win64.exe` | **Windows 推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `05572ec2af2758afa284511b66ae7c6cfb81977eed0a9f8fe4c255fb4e02e3dd` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.0-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `f4b33f59e9b48819b824fd6ca36b739ede99cd9de0dbf2e06ced317002998af0` |
-| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-win64.zip` | Windows 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 219 MB | `c367051cf54257c1aefb7494adb329573be4a0038595a2e533643606b876b221` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.0-win64.exe` | **Windows 推荐**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `3ede7989116dcc0604e9903bd697202d24ddbaf11e8c6cc8148d4c843b1be6f8` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.0-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `c6b80bcd661c29e3775a9e005672ba093bc7770c6432eff7430255728c1e2916` |
+| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-win64.zip` | Windows 仅需 Chromium 153.0.8010.27 内核，用于自有调度器/自动化框架对接 | 219 MB | `7598f4b148948b24028aefcb3ec93100027488fca8886004c8ac49d7ebcdf359` |
 | **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-x64.tar.gz` | Linux x86_64 通用内核（适配 Ubuntu / Debian / Rocky / Docker） | 177 MB | `d138b5368c3d5a71f123d2f0a48b412911cda8c6932c0d6312101b3bb2180bca` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.0-linux-amd64` | Linux x86_64 裸机无桌面管理器（自带 WebUI / API / MCP） | 17 MB | `546b4764f5085b89ce380a7073ec6885c1f176b993beae87630ec91f5c18ce52` |
-| **Linux Docker 离线镜像（amd64）**<br>`agentveil-manager-v2.3.0-linux-amd64.tar` | x86_64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 323 MB | `a8e63e8d7a775f834a7578c8d6ac3bb08dd045b0ae29886917f489eeb8288836` |
-| **Linux Docker 离线镜像（arm64）**<br>`agentveil-manager-v2.3.0-linux-arm64.tar` | ARM64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 316 MB | `c1af0a00110ee910e1a00d8a2f11f0dd0a38e4190adb1dae91213b2986d0c57b` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.0-linux-amd64` | Linux x86_64 裸机无桌面管理器（自带 WebUI / API / MCP） | 17 MB | `3324c3175e086241cad32056b893cb8216f3275af5c5044a2225f458c9362be9` |
+| **Linux Docker 离线镜像（amd64）**<br>`agentveil-manager-v2.3.0-linux-amd64.tar` | x86_64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 323 MB | `4a432534de07c74f2b13c3dcd475667fcfd8b3dcdca8db52fe876145a43d3507` |
+| **Linux Docker 离线镜像（arm64）**<br>`agentveil-manager-v2.3.0-linux-arm64.tar` | ARM64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 316 MB | `f54a0b0d08207ca0f195ce28dd5e849c85980a7bc94e4085f67bd1839eb0d757` |
 
 > **说明**：安装 `v2.3.0` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留。Linux ARM64 内核与 Android ARM64 客户端将随后补充上传至本版本 Release。
 
