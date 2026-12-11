@@ -21,6 +21,7 @@
 - **原生 AI MCP 支持（极省 Token）**：管理器内置标准 MCP Server，支持本机 **stdio** 与局域网/公网 **Streamable HTTP（`/mcp`）** 两种模式，可直接接入 Cursor、Claude Desktop、Antigravity、OpenClaw 等主流 AI 客户端。
 - **更真实的交互体验**：支持更自然的鼠标与键盘自动化交互，以及跨 iframe 的可视化光标提示，便于人工观察与随时接管。
 - **多环境独立隔离**：每个 Profile 拥有独立的缓存目录、Cookie、代理、设备环境、窗口缩放与平铺布局，支持一键冻结页面与人工接管。
+- **WebRTC / DNS 防泄露与核心指纹隔离**：默认开启 WebRTC 防泄露（Windows `v2.3.0` 支持配置代理后自动匹配代理出口公网 IP，同时保留 TURN 中继兼容真实音视频通话）、SOCKS5/SOCKS4 代理自动防本地 DNS 泄露，以及默认 `canvas,audio` 确定性哈希隔离。
 
 ---
 
@@ -38,7 +39,10 @@
 | **Linux Docker 离线镜像（amd64）**<br>`agentveil-manager-v2.3.0-linux-amd64.tar` | x86_64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 323 MB | `4a432534de07c74f2b13c3dcd475667fcfd8b3dcdca8db52fe876145a43d3507` |
 | **Linux Docker 离线镜像（arm64）**<br>`agentveil-manager-v2.3.0-linux-arm64.tar` | ARM64 服务器 Docker 一键部署（内置管理器 + 虚拟屏幕 + 网页看屏 + MCP） | 316 MB | `f54a0b0d08207ca0f195ce28dd5e849c85980a7bc94e4085f67bd1839eb0d757` |
 
-> **说明**：安装 `v2.3.0` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留。Linux ARM64 内核与 Android ARM64 客户端将随后补充上传至本版本 Release。
+> **说明**：
+> - 安装 `v2.3.0` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留。
+> - **防泄露与加噪说明**：新版默认启用 `webrtc_mode: "proxy"`（Windows 自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**升级前已创建的旧 Profile** 自动获得 WebRTC 与 DNS 防泄露，如需开启核心指纹加噪，编辑 Profile 将 `enable_fp_noise` 设为 `canvas,audio` 即可；无独显云电脑建议将 GPU 模式设为 `free`。
+> - Linux ARM64 内核与 Android ARM64 客户端将随后补充上传至本版本 Release。
 
 Windows PowerShell 校验示例：
 
