@@ -38,7 +38,7 @@
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.3-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 213 MB | `3cbbd1b2f3b1f754d29f53a2696a54f3aed5eb370e4a57734ca429f4e336958d` |
 | **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 17 MB | `ed6faa5dcc8c0bdd78db0b60970406e3e9390585eedcfe20bd3a4333eb6ad0bf` |
 | **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 16 MB | `496cb5190d7f84d53717695f4137819048e6badc648a693f6507e8f04d82ced2` |
-| **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.0-linux-arm64.tar.gz` | Linux ARM64 服务器独立内核（适配 Ubuntu / Debian / Docker） | 181 MB | `a21e2d15b78a6a9d24d5ef3573c1553f249435337c1b910293a8f2a9952a84da` |
+| **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.3-linux-arm64.tar.gz` | Linux ARM64 服务器独立内核（v2.3.3，适配 Ubuntu / Debian / Docker） | 181 MB | `fd82b61bb876bcb5c739de09a6e12a1c0e2eff545b935529598fc9b7de9466f1` |
 
 > **说明**：
 > - 安装 `v2.3.3` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。
