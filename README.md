@@ -33,11 +33,11 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.3-win64.exe` | **Windows 推荐（v2.3.3）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `7de718d25411f57f0257c384531705a88f643a31b86c5d797263d1e4695fd19a` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.3-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `5c15cb4c5cfd860264e3a7c2e16f2717696f0042cfb72a35094525bbaeec89f9` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.3-win64.exe` | **Windows 推荐（v2.3.3）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 323 MB | `d1847882c6a45b36f25ffd98f38d1b20a8d75eabb8a9fd1392a814f04153f4ad` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.3-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 86 MB | `8cbc852bb56ebfdf322c18d4b15bacef59884f0fb82d63f5699153cd2a34b726` |
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.3-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 213 MB | `3cbbd1b2f3b1f754d29f53a2696a54f3aed5eb370e4a57734ca429f4e336958d` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 17 MB | `ed6faa5dcc8c0bdd78db0b60970406e3e9390585eedcfe20bd3a4333eb6ad0bf` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 16 MB | `496cb5190d7f84d53717695f4137819048e6badc648a693f6507e8f04d82ced2` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 17 MB | `e7d5f09f5cfff57dff5a1cfc67dbc4eee7b1e8e2a97d2662ce14eb426a1c77f0` |
+| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.3-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.3，自带 WebUI / API / MCP） | 16 MB | `7f6dedd38c4a1aff1880884f0d2ccc9aa07ccc7b4a7330d340d98af780c5cca7` |
 | **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.3-linux-arm64.tar.gz` | Linux ARM64 服务器独立内核（v2.3.3，适配 Ubuntu / Debian / Docker） | 181 MB | `fd82b61bb876bcb5c739de09a6e12a1c0e2eff545b935529598fc9b7de9466f1` |
 
 > **说明**：
