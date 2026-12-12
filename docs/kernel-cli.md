@@ -1,6 +1,6 @@
 # 独立内核对接指南（CLI & CDP）
 
-如果你已经拥有自己的任务调度器或自动化框架，可以直接下载独立内核包 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.1.0-win64.zip`，通过命令行启动并用 CDP / Playwright / Puppeteer 接管。
+如果你已经拥有自己的任务调度器或自动化框架，可以直接下载独立内核包 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.3-win64.zip`（或 Linux 内核包），通过命令行启动并用 CDP / Playwright / Puppeteer 接管。
 
 ## 常用启动参数
 
@@ -18,8 +18,16 @@
 | `--window-position=X,Y` | 启动窗口左上角坐标（适合多开平铺） | `--window-position=20,40` |
 | `--no-first-run` | 跳过首次运行引导 | `--no-first-run` |
 | `--no-default-browser-check` | 跳过默认浏览器检查 | `--no-default-browser-check` |
+| `--device-seed=<int>` | 指定环境唯一 Seed（用于确定性指纹隔离） | `--device-seed=10086` |
+| `--device-platform=<os>` | 指定目标系统标识（`windows` / `linux` / `macos`） | `--device-platform=windows` |
+| `--device-hardware-concurrency=<n>` | 指定逻辑核心数（建议 `8` 或 `16`） | `--device-hardware-concurrency=8` |
+| `--device-memory=<gb>` | 指定设备内存 GB（建议 `8`） | `--device-memory=8` |
+| `--device-gpu-spoof-mode=<mode>` | GPU 伪装模式（物理机建议 `host`，云电脑/VM 建议 `free`） | `--device-gpu-spoof-mode=host` |
+| `--enable-fp-noise=<list>` | 启用底层确定性噪声隔离（推荐 `canvas,audio`） | `--enable-fp-noise=canvas,audio` |
 
-> **建议**：日常风控检测与自动化验证请优先使用**有头模式（默认带界面）**，不要加 `--headless`。
+> **说明**：
+> - 日常风控检测与自动化验证请优先使用**有头模式（默认带界面）**，不要加 `--headless`。
+> - 上述为独立启动内核对外开放的基础静态环境参数；进程内热切、拟人化交互、无独显云电脑 WebGPU 兜底及 WebRTC 代理出口 IP 匹配等高阶能力需通过**官方智帷管理器**统一调度使用（或联系获取企业独立内核商业授权）。
 
 ---
 
