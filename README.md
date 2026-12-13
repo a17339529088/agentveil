@@ -36,8 +36,8 @@
 | **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.4-win64.exe` | **Windows 推荐（v2.3.4）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 344 MB | `b7a156577dbdc2dd01788df4db472ecf97f661fa1bc677e1a25570e4b29dadb9` |
 | **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.4-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 110 MB | `79e9ee40333304faa6d9476c6f4f420361d534034eff3247d1748b879c0de597` |
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.4-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `7310ef5f106437b5b09a89b28776ee178ed95933ed193213f30fccd89d174a2d` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.4，自带 WebUI / API / MCP） | 50 MB | `ba556c357f340bcbe42c52902841e98f503154e80a256d1d7a6bf34033b31262` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.4，自带 WebUI / API / MCP） | 44 MB | `0a90faf11a3c4b7eff643087432fc67c158c1e3beee3779860910422e1d6d9f3` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.4，自带 WebUI 实时画面接管 / 局域网暴露 / API / MCP） | 50 MB | `1a386fe49b016eac5c90e5d6140b8d7c996eacdabba7fc2fa4bbdca4a28f659e` |
+| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.4，自带 WebUI 实时画面接管 / 局域网暴露 / API / MCP） | 44 MB | `73cf04572e4fe2d04526021b0d5be18386f8c0e6ca962669415c237ea80868a6` |
 
 > **说明**：
 > - 安装 `v2.3.4` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。

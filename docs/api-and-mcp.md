@@ -100,15 +100,44 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 | 接口 | 方法 | 说明 |
 | :--- | :---: | :--- |
 | `/api/status` | `GET` | 查询管理器运行状态、环境总数与运行数 |
+| `/api/activation` | `GET` / `POST` | 查询当前授权状态（`status`、`expires_at`、`features`、`local_machine_id`）或提交激活码 `{"token": "..."}` |
 | `/api/profiles` | `GET` | 获取全部环境列表 |
 | `/api/profiles` | `POST` | 新建环境（支持名称、系统、代理、分辨率、缩放、启动参数等） |
-| `/api/profiles/{id}` | `PUT` / `DELETE` | 更新或删除指定环境 |
+| `/api/profiles/{id}` | `PUT` / `PATCH` / `DELETE` | 更新（支持 `PUT` 或 `PATCH` 部分更新）或删除指定环境 |
+| `/api/profiles/{id}/takeover` | `GET` / `POST` | 查询或切换人工接管状态：`{"active": true, "note": "captcha"}`；接管期间所有 Agent 写操作返回 `423 HUMAN_TAKEOVER_ACTIVE`，交回（`active: false`）后自动恢复 |
+| `/api/profiles/{id}/live/tabs` | `GET` | 获取该环境当前活跃标签页列表（供实时画面与人机协同切标签） |
+| `/api/profiles/{id}/live/ws` | `WS` | 实时交互画面 WebSocket（推流当前页帧并转发鼠标/滚轮/键盘/跳转事件；WebUI 已内置可视化操作面板） |
+| `/api/profiles/{id}/cdp-ticket` | `POST` | 签发 60 秒一次性 CDP 票据，返回免 Header 的 `ws_url` / `http_url`（解决浏览器 DevTools 与 Playwright WS 无法加 `Authorization` 头的问题） |
 | `/api/runtime/start` | `POST` | 启动环境：`{"profile_id": "...", "headless": false}`，返回 `cdp_port` |
-| `/api/runtime/stop?profile_id={id}` | `POST` | 停止指定环境 |
+| `/api/runtime/stop` | `POST` | 停止指定环境（支持 query `?profile_id={id}` 或 JSON body `{"profile_id": "..."}`） |
 | `/api/runtime/stop-all` | `POST` | 停止全部运行中的环境 |
 | `/api/runtime/freeze?profile_id={id}` | `POST` | 冻结页面（`/unfreeze` 恢复） |
+| `/api/settings/lan-exposure` | `GET` / `PUT` | 查询或配置局域网网卡暴露（可选暴露 MCP / CDP 与 Token 鉴权） |
 | `/api/proxies` | `GET` / `POST` | 查询或新增代理 |
 | `/api/proxy/test` | `POST` | 测试代理连通性：`{"proxy": "http://user:pass@host:port"}` |
+
+### 常见错误码速查
+
+| HTTP 状态码 | 错误标识 | 含义与处理方式 |
+| :---: | :--- | :--- |
+| `401` | `Unauthorized` | 缺少有效的管理 Token 或 CDP 票据；WS 客户端请先调 `POST /api/profiles/{id}/cdp-ticket` 或传 `?token=<admin_token>` |
+| `409` | `profile is not running` | 目标环境尚未启动，请先调 `/api/runtime/start` |
+| `423` | `HUMAN_TAKEOVER_ACTIVE` | 当前环境正处于人工接管状态（如人工输入验证码），Agent 应暂停等待，待人工点击「交回 Agent」后继续 |
+| `502` | `DOCUMENT_NOT_READY` | 目标页面仍在加载或渲染进程未就绪，建议稍后重试或检查环境日志 |
+
+### 免自定义 Header 的 CDP 代理连接（Playwright / DevTools）
+
+方式一：先签发 60 秒一次性票据（推荐）：
+```bash
+curl -X POST http://<HOST>:45817/api/profiles/<profile_id>/cdp-ticket \
+  -H "Authorization: Bearer <admin_token>"
+# 直接使用返回的 ws_url（如 ws://<HOST>:45817/api/profiles/<profile_id>/cdp?ticket=...）
+```
+
+方式二：使用查询参数 `?token=<admin_token>` 直连：
+```text
+ws://<HOST>:45817/api/profiles/<profile_id>/cdp?token=<admin_token>
+```
 
 ### 局域网 CDP 代理（可选）
 
