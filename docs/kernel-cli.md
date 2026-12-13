@@ -43,6 +43,34 @@
   --window-size=1280,800
 ```
 
+## 命令行启动示例（Linux）
+
+> **关键提示（防止 CDP 端口未开启）**：
+> 1. **必须传非默认 `--user-data-dir=<独立路径>`**：Chromium 153 安全策略要求必须显式指定独立数据目录，否则会直接忽略 `--remote-debugging-port`，导致 CDP 端口不监听！
+> 2. **默认仅监听 `127.0.0.1`**：如需跨机器远程连 CDP，请通过官方管理器开启局域网/公网穿透，或使用 `ssh -L 9222:127.0.0.1:9222` 端口转发。
+> 3. **无桌面服务器请先启动 `Xvfb`**，`root` 用户请加 `--no-sandbox`。
+
+```bash
+# 首次运行确认依赖齐全（无输出即正常）
+ldd ./browser/chrome | grep "not found" || echo "ALL_LIBS_OK"
+
+# 无桌面服务器先起虚拟屏幕 :99
+Xvfb :99 -screen 0 1920x1080x24 -nolisten tcp &
+
+# 启动独立内核（root 用户请保留 --no-sandbox）
+DISPLAY=:99 ./browser/chrome \
+  --user-data-dir="/tmp/agentveil-profile-1" \
+  --remote-debugging-port=9222 \
+  --remote-allow-origins=* \
+  --no-sandbox \
+  --no-first-run \
+  --no-default-browser-check \
+  --window-size=1280,800 &
+
+# 验证 CDP 已正常开启（返回包含 webSocketDebuggerUrl 的 JSON 即就绪）
+curl -s http://127.0.0.1:9222/json/version
+```
+
 启动后访问 `http://127.0.0.1:9222/json/version`，确认返回 `webSocketDebuggerUrl` 即表示就绪。
 
 ---
