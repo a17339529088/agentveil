@@ -33,11 +33,11 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.4-win64.exe` | **Windows 推荐（v2.3.4）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 344 MB | `e71dcad1b06ce77af8d516e187cd2d45a867ebcb31b3272098fd7f285615d0f1` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.4-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 110 MB | `db728fff0531d1a5ef48f87eb4e73e68aa61e459773c866eebeb2db5c29052c8` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.3.4-win64.exe` | **Windows 推荐（v2.3.4）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 344 MB | `faa97396d7d17153feb615180f87a7328775330bca103ad91dc9da67bed0e838` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.3.4-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 110 MB | `c31c37b05feb2f14cb1937cd83eeee1eacb856cf430405b2423f136cc916304f` |
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.3.4-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `7310ef5f106437b5b09a89b28776ee178ed95933ed193213f30fccd89d174a2d` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.4，自带 WebUI 实时画面接管 / 局域网暴露 / API / MCP） | 50 MB | `1a386fe49b016eac5c90e5d6140b8d7c996eacdabba7fc2fa4bbdca4a28f659e` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.4，自带 WebUI 实时画面接管 / 局域网暴露 / API / MCP） | 44 MB | `73cf04572e4fe2d04526021b0d5be18386f8c0e6ca962669415c237ea80868a6` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.3.4，对齐桌面端全功能 WebUI：环境编辑/删除/推荐配置/换指纹、代理池、插件、内核配置、实时画面接管、局域网暴露与 MCP） | 50 MB | `c94ef94cab4702ea7e339db16059cd45285fd5dbe77b9f9d9b72c78dd3278f9e` |
+| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.3.4-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.3.4，对齐桌面端全功能 WebUI：环境编辑/删除/推荐配置/换指纹、代理池、插件、内核配置、实时画面接管、局域网暴露与 MCP） | 44 MB | `bd5d28fd95aa82ea05233c9147268fcaff07fcc30ef2f88b8621ffdf6019f05d` |
 
 > **说明**：
 > - 安装 `v2.3.4` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。
