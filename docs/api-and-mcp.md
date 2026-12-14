@@ -100,7 +100,7 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 | 接口 | 方法 | 说明 |
 | :--- | :---: | :--- |
 | `/api/status` | `GET` | 查询管理器运行状态、环境总数与运行数 |
-| `/api/activation` | `GET` / `POST` | 查询当前授权状态（`status`、`expires_at`、`features`、`local_machine_id`）或提交激活码 `{"token": "..."}` |
+| `/api/activation` | `GET` / `POST` | 查询当前授权状态（`status`、`expires_at`、`days_remaining`、`expiring_soon`、`features`、`local_machine_id`）或提交激活码 `{"token": "..."}` |
 | `/api/profiles` | `GET` | 获取全部环境列表 |
 | `/api/profiles` | `POST` | 新建环境（支持名称、系统、代理、分辨率、缩放、启动参数等） |
 | `/api/profiles/{id}` | `PUT` / `PATCH` / `DELETE` | 更新（支持 `PUT` 或 `PATCH` 部分更新）或删除指定环境 |
@@ -113,6 +113,7 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 | `/api/runtime/stop-all` | `POST` | 停止全部运行中的环境 |
 | `/api/runtime/freeze?profile_id={id}` | `POST` | 冻结页面（`/unfreeze` 恢复） |
 | `/api/settings/lan-exposure` | `GET` / `PUT` | 查询或配置局域网网卡暴露（可选暴露 MCP / CDP 与 Token 鉴权） |
+| `/api/settings/resources` | `GET` / `PUT` | 查询或配置多开资源保护策略（并发运行环境上限 `max_concurrent_profiles`、空闲回收阈值等） |
 | `/api/proxies` | `GET` / `POST` | 查询或新增代理 |
 | `/api/proxy/test` | `POST` | 测试代理连通性：`{"proxy": "http://user:pass@host:port"}` |
 
@@ -123,6 +124,7 @@ AgentVeil 管理器内置本地 HTTP 控制面与标准 **MCP（Model Context Pr
 | `401` | `Unauthorized` | 缺少有效的管理 Token 或 CDP 票据；WS 客户端请先调 `POST /api/profiles/{id}/cdp-ticket` 或传 `?token=<admin_token>` |
 | `409` | `profile is not running` | 目标环境尚未启动，请先调 `/api/runtime/start` |
 | `423` | `HUMAN_TAKEOVER_ACTIVE` | 当前环境正处于人工接管状态（如人工输入验证码），Agent 应暂停等待，待人工点击「交回 Agent」后继续 |
+| `429` | `RESOURCE_LIMIT_EXCEEDED` | 已达到 `/api/settings/resources` 配置的并发运行环境上限，请先停止闲置环境或调高上限 |
 | `502` | `DOCUMENT_NOT_READY` | 目标页面仍在加载或渲染进程未就绪，建议稍后重试或检查环境日志 |
 
 ### 免自定义 Header 的 CDP 代理连接（Playwright / DevTools）
