@@ -36,8 +36,8 @@
 | **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | **Windows 推荐（v2.4.2）**。包含管理器 + Chromium 153 内核，支持共享底座省内存、Cookie+localStorage 双持久化、插件分身隔离与大文件流式上传（支持直接覆盖升级旧版） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
 | **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
 | **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `aa500a05643104820284b7e741be96934a3df9d9027c1aabd5443e4cf34a2be9` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 51 MB | `b15453a1193a169f70dcb57492c1f881cc07471d48da9a6fe0555842a10c968a` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 45 MB | `6cc9209588325b157420a19956f75ffe69640d30e9785b0b6867f6a39c550fd7` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 51 MB | `4a9207d23a4b307f00494db005702f7746d66b9642fd17589d0df6c7ba025b37` |
+| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 45 MB | `c225fc589411ed235ea3740a943f91ef08d93fd12f089455e2884c6396fc94cd` |
 | **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-x64.tar.gz` | Linux x86_64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 176 MB | `800b5d44a3020c78f38ec2e2fa9ab147c203b718fadb2e0432247493d978cc65` |
 | **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz` | Linux ARM64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 181 MB | `4372c96bf8a68caffaa163af60826fd2d5d63c741b9301247f9709c28f776671` |
 
