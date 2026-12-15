@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.4.1](https://github.com/a17339529088/agentveil/releases/tag/v2.4.1) · [快速上手](docs/quick-start.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.4.2](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2) · [快速上手](docs/quick-start.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -27,35 +27,36 @@
 
 ---
 
-## 下载与校验（最新版 `v2.4.1`）
+## 下载与校验（最新版 `v2.4.2`）
 
-所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.4.1`)](https://github.com/a17339529088/agentveil/releases/tag/v2.4.1)）：
+所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.4.2`)](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2)）：
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.4.1-win64.exe` | **Windows 推荐（v2.4.1）**。包含管理器 + Chromium 153 内核，双击安装即用（支持直接覆盖升级旧版，保留全部环境与代理配置） | 344 MB | `3ce98d2ef46544e203aa542a947625c676293e2501bb89c83223df86bcbd7b59` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.4.1-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 169 MB | `f5a011d7e6b8fcb0bd661b13f221b2d2490dd10bb5464e3ac825f570ebc6a7ff` |
-| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.1-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `aa500a05643104820284b7e741be96934a3df9d9027c1aabd5443e4cf34a2be9` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.1-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.1，对齐桌面端全功能 WebUI：主流整机随机组合、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护、局域网暴露与 MCP） | 51 MB | `ff771bb2e13ca1a57b7c4e4a61c737ca009447690714eff13b300ae230434f16` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.1-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.1，对齐桌面端全功能 WebUI：主流整机随机组合、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护、局域网暴露与 MCP） | 45 MB | `2ce559e3ad397ff995b904765360c5fbf19e79284ecbb9f553451cd4fc02a539` |
+| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | **Windows 推荐（v2.4.2）**。包含管理器 + Chromium 153 内核，支持共享底座省内存、Cookie+localStorage 双持久化、插件分身隔离与大文件流式上传（支持直接覆盖升级旧版） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
+| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
+| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `aa500a05643104820284b7e741be96934a3df9d9027c1aabd5443e4cf34a2be9` |
+| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 51 MB | `b15453a1193a169f70dcb57492c1f881cc07471d48da9a6fe0555842a10c968a` |
+| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 45 MB | `6cc9209588325b157420a19956f75ffe69640d30e9785b0b6867f6a39c550fd7` |
+| **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-x64.tar.gz` | Linux x86_64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 176 MB | `800b5d44a3020c78f38ec2e2fa9ab147c203b718fadb2e0432247493d978cc65` |
+| **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz` | Linux ARM64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 181 MB | `4372c96bf8a68caffaa163af60826fd2d5d63c741b9301247f9709c28f776671` |
 
 > **说明**：
-> - 安装 `v2.4.1` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。
-> - **`v2.4.1` 云电脑与无显卡环境专项升级**：全面对齐无独显/跨显卡模式下的 WebGL1 / WebGL2 硬件能力参数、扩展列表与着色器精度至主流 Windows 桌面真机标准；管理器内置 42 款高占比主流显卡 × 5 档主流分辨率随机组合库，Linux 环境支持自动隔离加载 Windows 核心字体，大幅降低云电脑与服务器环境的“稀有设备”风控识别。
-> - **防泄露与云电脑适配说明**：新版默认启用 `webrtc_mode: "proxy"`（自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**一键推荐配置**会根据宿主机硬件自动选择最稳方案（物理机优先 `host`，无独显云电脑/VM 自动 `free` 并启用图形渲染与 WebGPU 兜底）。
-> - Linux x64 / ARM64 `v2.4.1` 独立内核包正在构建中，完成后将直接补充到 `v2.4.1` Release。
+> - 安装 `v2.4.2` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。
+> - **`v2.4.2` 共享底座省内存与全平台对齐**：新增共享底座模式（最多 10 个独立指纹环境共用 1 个 Chromium 底座，实测 3 环境内存降幅可达 65%~72%），自动桥接 Cookie 与 `localStorage` 双持久化，支持同插件组共用底座并自动启用分身（`split`）私有隔离，单 Profile 编辑页与全局「资源与省内存」面板均可按需切换；同时新增流式大文件上传与 MCP `browser_stage_upload` 工具。
+> - **防泄露与云电脑适配说明**：默认启用 `webrtc_mode: "proxy"`（自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**一键推荐配置**会根据宿主机硬件自动选择最稳方案（物理机优先 `host`，无独显云电脑/VM 自动 `free` 并启用图形渲染与 WebGPU 兜底）。
 
 Windows PowerShell 校验示例：
 
 ```powershell
-Get-FileHash .\CloakBrowserManager-Go-Setup-v2.4.1-win64.exe -Algorithm SHA256
+Get-FileHash .\CloakBrowserManager-Go-Setup-v2.4.2-win64.exe -Algorithm SHA256
 ```
 
 ---
 
 ## 3 步快速开始
 
-1. **安装**：从 [Releases v2.4.1](https://github.com/a17339529088/agentveil/releases/tag/v2.4.1) 下载对应平台安装包并完成部署（Linux 详见 [Linux 部署与 CDP 排查指南](docs/linux-deploy.md)）。
+1. **安装**：从 [Releases v2.4.2](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2) 下载对应平台安装包并完成部署（Linux 详见 [Linux 部署与 CDP 排查指南](docs/linux-deploy.md)）。
 2. **创建并启动环境**：打开管理器，新建 Profile（可按需配置代理、系统环境、分辨率与缩放），点击**启动**。
 3. **接入自动化或 AI**：
    - 接入 **Playwright / Puppeteer**：阅读 [独立内核对接指南](docs/kernel-cli.md)
