@@ -1,0 +1,33 @@
+services:
+  windows-agentveil:
+    image: dockurr/windows:latest
+    container_name: agentveil-win11-kvm
+    environment:
+      VERSION: "11"
+      RAM_SIZE: "8G"
+      CPU_CORES: "4"
+      DISK_SIZE: "64G"
+      LANGUAGE: "English"
+      KEYBOARD: "en-US"
+      REGION: "en-US"
+      # Optional: mount your AgentVeil Windows bundle into ./oem and auto-start via install.bat
+      # MANUAL: "N"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+      # --- Optional GPU passthrough (for 100% all-green hardware D3D11) ---
+      # Uncomment after binding your GPU to vfio-pci on the Linux host:
+      # - /dev/vfio/vfio
+      # - /dev/vfio/<IOMMU_GROUP>
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8006:8006"       # Web VNC console (setup & visual inspection)
+      - "3389:3389/tcp"   # RDP
+      - "3389:3389/udp"
+      - "18817:18817"     # AgentVeil Manager API / MCP / WebUI
+    volumes:
+      - ./storage:/storage
+      - ./oem:/oem        # Put CloakBrowserManager.exe + chrome.exe bundle here
+    stop_grace_period: 2m
+    restart: unless-stopped
