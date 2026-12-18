@@ -8,15 +8,17 @@
 
 FingerprintJS Pro 等新一代风控引擎会做**跨层一致性交叉校验**（OS/UA ↔ WebGL 后端与扩展 ↔ 字体渲染引擎 FreeType/DirectWrite ↔ Canvas 栅格化 ↔ TCP/IP TTL）：
 
-| 宿主机环境 | 推荐 Profile 系统 (`os`) | 实测 `demo.fingerprint.com/playground` 表现 | 说明 |
+| 宿主机环境 | 推荐方案 / Profile 系统 | 实测 `demo.fingerprint.com/playground` 表现 | 说明 |
 | :--- | :--- | :--- | :--- |
-| **Windows 物理机 / 云电脑** | **`windows`**（默认） | **全绿**（`tampering: false`、`anomaly_score: 0`、`rare_device: false`、`VM: false`） | 原生 DirectWrite + D3D11，无独显云电脑自动启用主流 42 卡画像池 |
-| **Linux 服务器 / Docker / Colab（无独显）** | **`linux`**（推荐） | **全绿**（实测 **`suspect_score: 7`、`tampering: false`、`tampering_ml_score: 0`、`anomaly_score: 0`、`anti_detect_browser: false`、`VM: false`、`rare_device: false (<p95)`**） | 宿主机 FreeType 渲染与 Linux Mesa OpenGL 4.6 显卡完全自洽 |
-| **Linux 服务器强行伪装 Windows 11** | `windows`（需配合 Win11 字体包） | `VM: false`、`Bot: false`、`DevTools/Incognito/Privacy: false`，`suspect_score` 可压到 `~31`，但 **FPJS Pro 仍可能报 `Browser Tampering` / `Rare Device`** | 受限于 Linux FreeType 与 Windows DirectWrite 底层文字/Canvas 栅格化差异及 TCP TTL（64 vs 128） |
+| **Windows 物理机 / 带 vGPU 切片云电脑** | **`windows`**（默认） | **100% 全绿**（`suspect_score: 16`，`tampering: false (0.033)`、`anomaly_score: 0`、`anti_detect_browser: false`、`rare_device: false`、`VM: false`） | 真 DirectWrite + 真 D3D11 硬件/vGPU 光栅化 |
+| **Linux 宿主机 + KVM（`dockur/windows`）+ GPU/vGPU 直通** | **`windows`**（详见 [Linux KVM Win11 指南](LINUX_WIN11_KVM_DEPLOY.md)） | **100% 全绿**（同真 Windows 物理机，16 分） | Linux 服务器批量跑 Win11 满绿的唯一正路：真 DirectWrite + 直通 D3D11 |
+| **Linux 服务器 / Docker / Colab（无独显）** | **`linux`**（推荐） | **100% 全绿**（实测 **`suspect_score: 7~16`、`tampering: false (0)`、`anomaly_score: 0`、`anti_detect_browser: false`、`VM: false`、`rare_device: false`**） | 宿主机 FreeType 与 Linux Mesa OpenGL 4.6 完全自洽 |
+| **无物理 GPU 的 Windows / 无卡 KVM（纯 SwiftShader）** | **`windows`**（`v2.4.3` 内核） | **准全绿（21 分）**：`VM: false` ✅、`anomaly_score: 0` ✅、`rare_device: false` ✅；若伪装 RTX 独显仍留最后 5 分 `Browser Tampering`（`anti_detect_browser: true`，仅 3D 软光栅像素差）；不伪装显卡则 `Browser Tampering` 绿、`VM` 红 | `v2.4.3` 已修复 WebGPU LUID / `DiscreteGPU` / `16384` / 去 `ASTC`、HLSL 与 `failIfMajorPerformanceCaveat` |
+| **纯 Linux 裸跑伪装 Windows 11** | `windows`（需配合 Win11 字体包 + `v2.4.3`） | **`VM: false (0.158)` ✅、`Bot/DevTools/Incognito` 全绿**，`keyboard_layout_hash` / `webgl_extensions` 6 项 / `canvas.geometry` 全对齐（`suspect_score: 40`）；**FPJS Pro 仍会报 `Browser Tampering` (`anomaly_score: 1`) 与 `Rare Device`** | 受限于 Linux FreeType vs 微软 DirectWrite 两套字体引擎物理差异；普通网站足够用，过 FPJS Pro 请改用上方 KVM 或原生 `linux` 画像 |
 
-> **一句话结论**：
-> - 要 **100% 满绿过最严风控**，请坚持 **Linux 机器跑 `linux` 画像、Windows 机器跑 `windows` 画像**；
-> - 若业务必须在 Linux 服务器上使用 `windows` UA/字体，请按下方第三节安装官方 **Windows 11 核心字体包**，可将 `Virtual Machine`、`Bot`、`Emoji` 与字体指标全部拉齐。
+> **一句话选型**：
+> - **Linux 服务器要 100% 满绿**：跑 Linux 画像直接用 **`os: "linux"`**；必须跑 Win11 画像请上 **KVM（`dockur/windows`）+ GPU/vGPU 直通**（见 [LINUX_WIN11_KVM_DEPLOY.md](LINUX_WIN11_KVM_DEPLOY.md)）；
+> - **Windows 物理机 / 带 vGPU 云电脑**：直接用 **`v2.4.3` + `os: "windows"`** 即 100% 满绿。
 
 ---
 
@@ -83,10 +85,13 @@ ls /opt/agentveil/data/fonts/win | wc -l   # 应输出 119
 
 ---
 
-## 四、Windows 物理机 / 无独显云电脑满绿清单
+## 四、Windows 物理机 / 云电脑 / Linux KVM 满绿清单
 
-1. **物理机（带 Intel / NVIDIA / AMD 显卡）**：
-   - 使用 WebUI **「一键推荐配置」**（自动启用 `device_gpu_spoof_mode: "host"` + `webrtc_mode: "proxy"` + `enable_fp_noise: "canvas,audio"`）；
-   - 配置与目标地区一致的**住宅代理**（管理器自动开启 `geoip` 对齐时区与语言）。
-2. **无独显云电脑 / VM（天翼云 / 阿里云无影 / 华为云桌面 / VMware）**：
-   - 使用 **「一键推荐配置」**，管理器自动识别虚拟显卡并切换至 `device_gpu_spoof_mode: "free"` + 42 款主流 Windows 11 桌面显卡画像池（排除 RTX 4090/5090 等稀有卡避免 `Rare Device`），配合住宅代理即可全绿。
+1. **Windows 物理机 / 带 vGPU 切片的云电脑（带 Intel / NVIDIA / AMD 硬件或 vGPU）**：
+   - 使用 `v2.4.3` 内核 + WebUI **「一键推荐配置」**（自动启用 `device_gpu_spoof_mode: "host"` + `webrtc_mode: "proxy"` + `enable_fp_noise: "canvas,audio"`）；
+   - 配置与目标地区一致的**住宅代理**（自动对齐时区与语言），实测 **16 分 100% 全绿**。
+2. **纯无卡 Windows VM / 无 vGPU 云电脑（纯 CPU 软渲染）**：
+   - 使用 `v2.4.3` 内核与管理器（自动附加 `--ignore-gpu-blocklist`、`--use-webgpu-adapter=swiftshader`、`--enable-unsafe-webgpu`），实测 **`virtual_machine: false`、`anomaly_score: 0`、`rare_device: false` 全绿（21 分）**；
+   - 若业务要求 `Browser Tampering` 也必须为 `Not detected`：二选一——① 升级为带 **vGPU / 物理 GPU 直通** 的实例（双绿 16 分）；② 不伪装独显（如实报软渲染器，此时 `Browser Tampering` 绿、`Virtual Machine` 红）。
+3. **Linux 服务器部署 Windows 11 全绿（`dockur/windows` KVM）**：
+   - 直接按 [Linux KVM Win11 部署指南](LINUX_WIN11_KVM_DEPLOY.md) 与 `deploy/win11-kvm/docker-compose.yml` 启动真 Windows 11 KVM，配合宿主机 VFIO GPU/vGPU 直通即达 **100% 全绿**。
