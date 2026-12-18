@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.4.3](https://github.com/a17339529088/agentveil/releases/tag/v2.4.3) · [快速上手](docs/quick-start.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux KVM Win11 方案](docs/LINUX_WIN11_KVM_DEPLOY.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.4.3](https://github.com/a17339529088/agentveil/releases/tag/v2.4.3) · [快速上手](docs/quick-start.md) · [Linux 伪装 Win11 一键套件](docs/linux-win11-spoof-guide.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux KVM Win11 方案](docs/LINUX_WIN11_KVM_DEPLOY.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -36,6 +36,7 @@
 | **Windows 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-win64.zip` | **Windows 推荐（v2.4.3）**。含无卡 SwiftShader WebGPU LUID/DiscreteGPU/16384/去 ASTC 对齐、`failIfMajorPerformanceCaveat`、`WEBGL_debug_shaders` HLSL 与 `MediaCapabilities` 修复，配合 KVM+GPU 直通可达 16 分全绿 | 286 MB | `1d5df41c9b83c76c001ff856736023ceeb0a221bf41d40f7d67751f777a9948e` |
 | **Linux x64 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.4.3）**。集成 WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音（无卡 `virtual_machine: false`） | 203 MB | `41b54f178aa17452d86e45468991db812bb87381e7a0b24f94118ada9d399567` |
 | **Linux x64 管理器二进制（`v2.4.3`）**<br>`CloakBrowserManager-Go-v2.4.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.3，自动附带无卡 WebGPU SwiftShader 兜底参数与共享底座插件分组隔离） | 17 MB | `d1e3672ed4834fbd1c497537d642dad948ec3889ff79915b774c37d0bc8a3289` |
+| **Linux 伪装 Win11 一键全套依赖包（`v2.4.3`）**<br>`AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz` | **Linux 伪装 Windows 11 推荐（VPS/Docker/WSL2/Colab 通用）**。内置 140 个物理机 Win11 完整字体、`win11-fonts.conf` 字体强隔离模板、一键安装脚本 `setup-linux-win11-spoof.sh` 与独立内核启动脚本 `launch-win11-kernel.sh`；详见 [Linux 伪装 Win11 一键教程](docs/linux-win11-spoof-guide.md) | 66 MB | `e6624cc841b875d36417f4f040ee767fe8696b81b50a29ca4a86ecb488360508` |
 | **Linux ARM64 管理器二进制（`v2.4.3`）**<br>`CloakBrowserManager-Go-v2.4.3-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.3，自动附带无卡 WebGPU SwiftShader 兜底参数与共享底座插件分组隔离） | 16 MB | `58600bd6f2b6e3ec8ce9f7af7c53fc552c11fad929b21530ee8f600ae92da6bb` |
 | **Windows 一键安装包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | Windows 桌面一键安装包（可先装此包，再用上方 `v2.4.3` Windows 独立内核覆盖 `browser/` 目录） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
 | **Windows 管理器绿色包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用（适合搭配 `v2.4.3` 独立内核在 KVM / 物理机自定义部署） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
@@ -68,6 +69,7 @@ Get-FileHash .\CloakBrowserManager-Go-Setup-v2.4.2-win64.exe -Algorithm SHA256
 ## 文档导航
 
 - [安装与快速上手（Quick Start）](docs/quick-start.md)
+- [Linux 伪装 Windows 11 一键部署与全套依赖教程（v2.4.3）](docs/linux-win11-spoof-guide.md)
 - [指纹满绿实战指南（Linux / Windows / 字体包配置）](docs/all-green-guide.md)
 - [Linux 服务器与多架构 Docker 部署指南（x86_64 & ARM64）](docs/linux-deploy.md)
 - [Android 端使用与激活指南（ARM64）](docs/android-guide.md)

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <!-- AgentVeil v2.4.3 Linux -> Windows 11 isolated Fontconfig -->
+  <!-- Only load Windows 11 core fonts; block Linux system fonts (DejaVu / Liberation / Noto) -->
+  <dir>__FONTS_DIR__</dir>
+  <cachedir>__FC_CACHE_DIR__</cachedir>
+
+  <alias><family>Segoe UI</family><prefer><family>Segoe UI</family><family>Selawik</family><family>Arial</family></prefer></alias>
+  <alias><family>Calibri</family><prefer><family>Calibri</family><family>Carlito</family><family>Arial</family></prefer></alias>
+  <alias><family>Cambria</family><prefer><family>Cambria</family><family>Caladea</family><family>Times New Roman</family></prefer></alias>
+  <alias><family>Consolas</family><prefer><family>Consolas</family><family>Courier New</family></prefer></alias>
+  <alias><family>emoji</family><prefer><family>Segoe UI Emoji</family><family>Segoe UI Symbol</family></prefer></alias>
+
+  <alias><family>sans-serif</family><prefer><family>Arial</family><family>Segoe UI</family><family>Calibri</family><family>Segoe UI Emoji</family></prefer></alias>
+  <alias><family>serif</family><prefer><family>Times New Roman</family><family>Cambria</family><family>Georgia</family><family>Segoe UI Emoji</family></prefer></alias>
+  <alias><family>monospace</family><prefer><family>Consolas</family><family>Courier New</family><family>Segoe UI Emoji</family></prefer></alias>
+
+  <match target="pattern">
+    <edit name="family" mode="append_last">
+      <string>Segoe UI Emoji</string>
+      <string>Segoe UI Symbol</string>
+    </edit>
+  </match>
+
+  <match target="font">
+    <edit name="antialias" mode="assign"><bool>true</bool></edit>
+    <edit name="hinting" mode="assign"><bool>false</bool></edit>
+    <edit name="autohint" mode="assign"><bool>false</bool></edit>
+    <edit name="hintstyle" mode="assign"><const>hintnone</const></edit>
+    <edit name="rgba" mode="assign"><const>none</const></edit>
+  </match>
+</fontconfig>
