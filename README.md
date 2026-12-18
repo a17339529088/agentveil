@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.4.2](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2) · [快速上手](docs/quick-start.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.4.3](https://github.com/a17339529088/agentveil/releases/tag/v2.4.3) · [快速上手](docs/quick-start.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux KVM Win11 方案](docs/LINUX_WIN11_KVM_DEPLOY.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -27,20 +27,20 @@
 
 ---
 
-## 下载与校验（最新版 `v2.4.2`）
+## 下载与校验（最新版 `v2.4.3`）
 
-所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.4.2`)](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2)）：
+所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.4.3`)](https://github.com/a17339529088/agentveil/releases/tag/v2.4.3)，Windows 安装包与 ARM64 独立内核同步保留在 [v2.4.2](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2)）：
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | **Windows 推荐（v2.4.2）**。包含管理器 + Chromium 153 内核，支持共享底座省内存、Cookie+localStorage 双持久化、插件分身隔离与大文件流式上传（支持直接覆盖升级旧版） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
-| **Windows 管理器绿色包**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用（适合已有内核或自定义目录部署） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
-| **Windows 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-win64.zip` | Windows Chromium 153.0.8010.27 独立内核（支持官方管理器联动及独立内核商业授权对接） | 219 MB | `aa500a05643104820284b7e741be96934a3df9d9027c1aabd5443e4cf34a2be9` |
-| **Linux x64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 51 MB | `0bf435af0af22693a57ca937c4bfd00213c7c0cbab3c42723c581e72e2d18b0b` |
-| **Linux ARM64 管理器二进制**<br>`CloakBrowserManager-Go-v2.4.2-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.2，对齐桌面端全功能 WebUI：共享底座省内存、插件分身隔离、Windows 核心字体隔离、代理池、实时画面接管、资源并发保护与 MCP） | 45 MB | `8892f02c8321f7b9dadafaea670db946bce0603c7f6514f8bb705150a62a55de` |
-| **Linux x64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-x64.tar.gz` | Linux x86_64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 176 MB | `800b5d44a3020c78f38ec2e2fa9ab147c203b718fadb2e0432247493d978cc65` |
-| **Linux ARM64 独立内核包**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz` | Linux ARM64 Chromium 153.0.8010.27 独立内核（完整支持共享底座多上下文隔离与无显卡 WebGL 对齐） | 181 MB | `4372c96bf8a68caffaa163af60826fd2d5d63c741b9301247f9709c28f776671` |
-| **Windows 11 核心字体包（Linux 字体隔离用）**<br>`av_win11_core_fonts.zip` | 真实物理机 Windows 11 提取的 119 个核心字体（含 `seguiemj.ttf` / `simhei.ttf` / `msgothic.ttc` 等），供 Linux 运行 Windows 画像隔离使用；详见 [指纹满绿指南](docs/all-green-guide.md) | 69 MB | `3676c846c00e59c443e77461570a63c095fb559cb2c496367df5dc7ab538e6b6` |
+| **Windows 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-win64.zip` | **Windows 推荐（v2.4.3）**。含无卡 SwiftShader WebGPU LUID/DiscreteGPU/16384/去 ASTC 对齐、`failIfMajorPerformanceCaveat`、`WEBGL_debug_shaders` HLSL 与 `MediaCapabilities` 修复，配合 KVM+GPU 直通可达 16 分全绿 | 286 MB | `1d5df41c9b83c76c001ff856736023ceeb0a221bf41d40f7d67751f777a9948e` |
+| **Linux x64 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.4.3）**。集成 WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音（无卡 `virtual_machine: false`） | 203 MB | `41b54f178aa17452d86e45468991db812bb87381e7a0b24f94118ada9d399567` |
+| **Linux x64 管理器二进制（`v2.4.3`）**<br>`CloakBrowserManager-Go-v2.4.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.3，自动附带无卡 WebGPU SwiftShader 兜底参数与共享底座插件分组隔离） | 17 MB | `d1e3672ed4834fbd1c497537d642dad948ec3889ff79915b774c37d0bc8a3289` |
+| **Linux ARM64 管理器二进制（`v2.4.3`）**<br>`CloakBrowserManager-Go-v2.4.3-linux-arm64` | Linux ARM64 裸机无桌面管理器（v2.4.3，自动附带无卡 WebGPU SwiftShader 兜底参数与共享底座插件分组隔离） | 16 MB | `58600bd6f2b6e3ec8ce9f7af7c53fc552c11fad929b21530ee8f600ae92da6bb` |
+| **Windows 一键安装包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | Windows 桌面一键安装包（可先装此包，再用上方 `v2.4.3` Windows 独立内核覆盖 `browser/` 目录） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
+| **Windows 管理器绿色包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用（适合搭配 `v2.4.3` 独立内核在 KVM / 物理机自定义部署） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
+| **Linux ARM64 独立内核包（`v2.4.2`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz` | Linux ARM64 Chromium 153.0.8010.27 独立内核 | 181 MB | `4372c96bf8a68caffaa163af60826fd2d5d63c741b9301247f9709c28f776671` |
+| **Windows 11 核心字体包（Linux 字体隔离用）**<br>`av_win11_core_fonts.zip` | 真实物理机 Windows 11 提取的核心字体，供 Linux 运行 Windows 画像隔离使用；详见 [指纹满绿指南](docs/all-green-guide.md) | 69 MB | `3676c846c00e59c443e77461570a63c095fb559cb2c496367df5dc7ab538e6b6` |
 
 > **说明**：
 > - 安装 `v2.4.2` Windows 一键安装包时会自动识别并平滑覆盖旧版本，已创建的 Profile、代理池、Cookie 与授权状态均完整保留（覆盖前请先关闭运行中的浏览器与管理器）。
