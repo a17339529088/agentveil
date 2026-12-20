@@ -33,7 +33,7 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-win64.zip` | **Windows 推荐（v2.4.3 精选稳版）**。保留 `v2.4.3` 无卡 SwiftShader WebGPU LUID/DiscreteGPU/16384/去 ASTC、`failIfMajorPerformanceCaveat`、HLSL、`MediaCapabilities`、`v2.4.0` 多开隐身信号与共享底座省内存（不带高侵入的 `v2.4.1` 扩展过滤） | 286 MB | `22bac75df6c3562583afb4eae210ccd57747514744756274ee97a13495706fef` |
+| **Windows 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-win64.zip` | **Windows 推荐（v2.4.3 精选稳版）**。保留 `v2.4.3` 无卡 SwiftShader WebGPU LUID/DiscreteGPU/16384/去 ASTC、`failIfMajorPerformanceCaveat`、HLSL、`v2.4.0` 多开隐身信号与共享底座省内存，且 Windows 保持原生 `MediaCapabilities` 行为（不含 `v2.4.1` 扩展过滤） | 286 MB | `dd086fb2d6e28853980efc861e9521d478527cfdada10689c867cf5afbb1478c` |
 | **Linux x64 独立内核包（`v2.4.3`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.4.3）**。集成 WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音（无卡 `virtual_machine: false`） | 203 MB | `41b54f178aa17452d86e45468991db812bb87381e7a0b24f94118ada9d399567` |
 | **Linux x64 管理器二进制（`v2.4.3`）**<br>`CloakBrowserManager-Go-v2.4.3-linux-amd64` | Linux x86_64 裸机无桌面管理器（v2.4.3，自动附带无卡 WebGPU SwiftShader 兜底参数与共享底座插件分组隔离） | 17 MB | `d1e3672ed4834fbd1c497537d642dad948ec3889ff79915b774c37d0bc8a3289` |
 | **Linux 伪装 Win11 一键全套依赖包（`v2.4.3`）**<br>`AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz` | **Linux 伪装 Windows 11 推荐（VPS/Docker/WSL2/Colab 通用）**。内置 140 个物理机 Win11 完整字体、`win11-fonts.conf` 字体强隔离模板、一键安装脚本 `setup-linux-win11-spoof.sh` 与独立内核启动脚本 `launch-win11-kernel.sh`；详见 [Linux 伪装 Win11 一键教程](docs/linux-win11-spoof-guide.md) | 66 MB | `e6624cc841b875d36417f4f040ee767fe8696b81b50a29ca4a86ecb488360508` |
