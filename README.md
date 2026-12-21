@@ -35,8 +35,8 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` | **Windows 推荐（v2.5.0）**。新增 60fps Spring-Lerp AI 指针、点击涟漪、呼吸柔光框、顶部 HUD、15s 物理防抢占锁（`Esc` 瞬时解锁）、平滑贝塞尔移动与惯性滚轮滚动；完整保留无卡 WebGPU 对齐与原版 `MediaCapabilities` 行为 | 286 MB | `dd37cab57058ab94a96e4202b5e8077ede9f4b5722b1c0f6550f7121f0b6ce72` |
-| **Linux x64 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.0）**。同步集成 60fps Aura AI 指针与平滑滚动/轨迹、WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音 | 203 MB | `df82bfc00ced54f8fe9c541f607ee1b0d850662e9cc8b663650a93b7a6f553c2` |
+| **Windows 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` | **Windows 推荐（v2.5.0）**。新增 60fps Spring-Lerp AI 指针、点击涟漪、呼吸柔光框、顶部 HUD、15s 物理防抢占锁（`Esc` 瞬时解锁）、平滑贝塞尔移动与惯性滚轮滚动；完整保留无卡 WebGPU 对齐与原版 `MediaCapabilities` 行为 | 286 MB | `a89a43c9be93eb3c666e8a1deadee667d4d9638916a98704233e543cbafb5d23` |
+| **Linux x64 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.0）**。同步集成 60fps Aura AI 指针与平滑滚动/轨迹、WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音 | 203 MB | `174147628cf5d8284bc7257ac03ba69e57a7b5c6085a6bec93d730cdf20f1ad3` |
 | **Windows 管理器程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线、Chrome 一键导入及直读中文字体兜底（彻底防白页） | 25 MB | `ce2f812e1ee1ae59caf01b113a95ee785d4cd8ccc250ede44e1f74de85755aa6` |
 | **Linux x64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.0）**。常驻 CDP 长连接池、分组单窗口回收、紧凑快照与无卡 WebGPU 自动兜底 | 17 MB | `dc295faddd16e00fcfaa29fd1604229545ffac8066c7b9890448324c3d34be5b` |
 | **Linux ARM64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.0）**。同步包含常驻 CDP 长连接池、分组单窗口回收与紧凑快照优化 | 16 MB | `a7532bfacb23e38bba531bce6536dae1580c28457e698c7e2091cb8c79b571ed` |
