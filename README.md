@@ -35,6 +35,8 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
+| **Windows 一键安装包（`v2.5.0`）**<br>`CloakBrowserManager-Go-Setup-v2.5.0.exe` | **Windows 新老用户首选（内置管理器 + 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 259 MB | `447af0b3b2214c2a6cbc5ef2e0721da8c00da56d5b1728241281618710c1f1cd` |
+| **Windows 绿色免安装整合包（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 296 MB | `27039245fcfbbffb0981019f8fa37e1e472d7ef8f1cb6bf774d244d09492a684` |
 | **Windows 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` | **Windows 推荐（v2.5.0）**。新增 60fps Spring-Lerp AI 指针、点击涟漪、呼吸柔光框、顶部 HUD、15s 物理防抢占锁（`Esc` 瞬时解锁）、平滑贝塞尔移动与惯性滚轮滚动；完整保留无卡 WebGPU 对齐与原版 `MediaCapabilities` 行为 | 286 MB | `a89a43c9be93eb3c666e8a1deadee667d4d9638916a98704233e543cbafb5d23` |
 | **Linux x64 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.0）**。同步集成 60fps Aura AI 指针与平滑滚动/轨迹、WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音 | 203 MB | `174147628cf5d8284bc7257ac03ba69e57a7b5c6085a6bec93d730cdf20f1ad3` |
 | **Windows 管理器程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线、Chrome 一键导入及直读中文字体兜底（彻底防白页） | 25 MB | `ce2f812e1ee1ae59caf01b113a95ee785d4cd8ccc250ede44e1f74de85755aa6` |
@@ -57,9 +59,9 @@ Get-FileHash .\CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip -Algo
 ## 3 分钟上手：管理器怎么用起来
 
 ### 1. Windows 桌面端（开箱即用）
-1. **部署或升级**：
-   - **全新免安装部署**：新建目录（如 `D:\AgentVeil\`），把 `CloakBrowserManager-Go-v2.5.0-win64.exe` 放进去改名为 `CloakBrowserManager-Go.exe`，再把 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压到同级 `browser\` 目录即可；
-   - **老版本无损升级**：退出管理器后直接覆盖 `CloakBrowserManager-Go.exe` 和 `browser/` 即可，所有环境数据自动保留。
+1. **安装或升级**：
+   - **一键安装包（推荐）**：下载运行 `CloakBrowserManager-Go-Setup-v2.5.0.exe`（已内置管理器 + Chromium 153 内核），下一步即可完成安装；老版本直接覆盖安装即可无损保留所有数据；
+   - **绿色免安装版**：下载 `CloakBrowserManager-Go-v2.5.0-win64-portable.zip` 解压后直接双击 `CloakBrowserManager-Go.exe` 启动。
 2. **启动并创建环境**：双击打开管理器 → 点击 **「新建 Profile」**（或点击 **「从本地 Chrome 导入」** 一键迁移已有账号/Cookie）→ 可直接点 **「一键推荐配置」** 自动适配本机显卡/云电脑参数 → 按需填写代理 → 点击 **「启动」**。
    - 如需同时开多个环境省内存，在编辑页勾选 **共享底座（`shared_context`）**，开几个环境就只弹几个窗口，手工关窗自动回收。
 3. **接入 AI 客户端（MCP 一键接管）**：
