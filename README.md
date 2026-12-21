@@ -31,23 +31,18 @@
 
 ## 下载与校验（最新版 `v2.5.0`）
 
-所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.5.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.5.0)，Linux Win11 字体套件保留在 [v2.4.3](https://github.com/a17339529088/agentveil/releases/tag/v2.4.3)，Windows 安装包与 ARM64 独立内核保留在 [v2.4.2](https://github.com/a17339529088/agentveil/releases/tag/v2.4.2)）：
+所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.5.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.5.0)）：
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
 | **Windows 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` | **Windows 推荐（v2.5.0）**。新增 60fps Spring-Lerp AI 指针、点击涟漪、呼吸柔光框、顶部 HUD、15s 物理防抢占锁（`Esc` 瞬时解锁）、平滑贝塞尔移动与惯性滚轮滚动；完整保留无卡 WebGPU 对齐与原版 `MediaCapabilities` 行为 | 286 MB | `804b70bb93edf14ff70ebd9dfba9806ebda053d0ce4420bb405bea7892951091` |
 | **Linux x64 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.0）**。同步集成 60fps Aura AI 指针与平滑滚动/轨迹、WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音 | 203 MB | `3816e56748cb395beecf22cd238a92d57ce0c22b0b06a151d03cdb708f62a7ba` |
-| **Windows 管理器更新程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线与 Chrome 一键导入（直接覆盖原 `CloakBrowserManager-Go.exe` 即可） | 25 MB | `39d7a7bd8d9f056edcd92571e63065cc00647cea8bde10ddd98ffee88cd306e3` |
+| **Windows 管理器程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线、Chrome 一键导入及直读中文字体兜底（彻底防白页） | 25 MB | `8df63543ba85da9a1b18bf12547da52aec36596606e501c3d1bfdf5f9b0efca3` |
 | **Linux x64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.0）**。常驻 CDP 长连接池、分组单窗口回收、紧凑快照与无卡 WebGPU 自动兜底 | 17 MB | `c357089f45a155c4eaed862fd31a12ad1591fac2a4cb70abd2f96bbecc60a305` |
 | **Linux ARM64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.0）**。同步包含常驻 CDP 长连接池、分组单窗口回收与紧凑快照优化 | 16 MB | `e5eb911029087065ed34173ec7244821ab11b202fab20a028ac764978cf7701b` |
-| **Linux 伪装 Win11 一键全套依赖包（`v2.4.3`）**<br>`AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz` | **Linux 伪装 Windows 11 推荐（VPS/Docker/WSL2/Colab 通用）**。内置 140 个物理机 Win11 完整字体、`win11-fonts.conf` 字体强隔离模板、一键安装脚本 `setup-linux-win11-spoof.sh` 与独立内核启动脚本 `launch-win11-kernel.sh`；详见 [Linux 伪装 Win11 一键教程](docs/linux-win11-spoof-guide.md) | 66 MB | `e6624cc841b875d36417f4f040ee767fe8696b81b50a29ca4a86ecb488360508` |
-| **Windows 一键安装包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Setup-v2.4.2-win64.exe` | Windows 桌面首次安装基础包（装完后用上方 `v2.5.0` 管理器 `.exe` 与 `v2.5.0` Windows 内核覆盖升级即可） | 344 MB | `6c04701c192a33c56552dd0a6b3237ba8c22fa4f884b89c54cc8b4ef8394ef81` |
-| **Windows 管理器绿色包（`v2.4.2`）**<br>`CloakBrowserManager-Go-Manager-v2.4.2-win64.zip` | Windows 免安装解压即用基础包（搭配上方 `v2.5.0` 管理器与独立内核即可一步到位） | 169 MB | `2280f6046aa6097696abe9e725c8cb86b2ca4c693cb36b7d3b82a4f1348b0f44` |
-| **Linux ARM64 独立内核包（`v2.4.2`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz` | Linux ARM64 Chromium 153.0.8010.27 独立内核 | 181 MB | `4372c96bf8a68caffaa163af60826fd2d5d63c741b9301247f9709c28f776671` |
-| **Windows 11 核心字体包（Linux 字体隔离用）**<br>`av_win11_core_fonts.zip` | 真实物理机 Windows 11 提取的核心字体，供 Linux 运行 Windows 画像隔离使用；详见 [指纹满绿指南](docs/all-green-guide.md) | 69 MB | `3676c846c00e59c443e77461570a63c095fb559cb2c496367df5dc7ab538e6b6` |
 
 > **说明**：
-> - **Windows 从旧版无损升级到 `v2.5.0`**：先关闭正在运行的浏览器与管理器，将 `CloakBrowserManager-Go-v2.5.0-win64.exe` 重命名为 `CloakBrowserManager-Go.exe` 覆盖原文件，并将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压覆盖到安装目录下的 `browser/` 文件夹即可，已创建的 Profile、代理池、Cookie 与授权状态全部无损保留。
+> - **Windows 部署与升级**：新建目录（如 `D:\AgentVeil\`），将 `CloakBrowserManager-Go-v2.5.0-win64.exe` 放入目录并重命名为 `CloakBrowserManager-Go.exe`，将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压到同级 `browser\` 目录即可直接双击启动（老版本覆盖前先关闭运行中的浏览器与管理器，已有 Profile、代理池、Cookie 与授权状态全部无损保留）。
 > - **共享底座省内存与单窗口闭环**：支持共享底座模式（最多 10 个独立指纹环境共用 1 个 Chromium 底座，实测 3 环境内存降幅可达 65%~72%），`v2.5.0` 已实现按分组精准关闭底座占位空窗（开 N 个环境 = 恰好 N 个可见窗口）与手工点 `×` 关窗自动回收环境状态和底座进程。
 > - **防泄露与云电脑适配说明**：默认启用 `webrtc_mode: "proxy"`（自动匹配代理出口 IP 并保留 TURN 音视频中继）、SOCKS 代理自动防 DNS 泄露、以及 `enable_fp_noise: "canvas,audio"`（Canvas / WebGL / Audio 按环境 Seed 独立隔离）。**一键推荐配置**会根据宿主机硬件自动选择最稳方案（物理机优先 `host`，无独显云电脑/VM 自动 `free` 并启用图形渲染与 WebGPU 兜底）。
 
@@ -62,9 +57,9 @@ Get-FileHash .\CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip -Algo
 ## 3 分钟上手：管理器怎么用起来
 
 ### 1. Windows 桌面端（开箱即用）
-1. **安装或升级**：
-   - **首次安装**：下载 `v2.4.2` 的一键安装包或绿色包完成基础安装，再把 `v2.5.0` 的 `CloakBrowserManager-Go-v2.5.0-win64.exe` 覆盖为 `CloakBrowserManager-Go.exe`，并将 `v2.5.0` Windows 内核解压覆盖到 `browser/` 目录；
-   - **老版本升级**：退出管理器后直接覆盖 `CloakBrowserManager-Go.exe` 和 `browser/` 即可，所有环境数据自动保留。
+1. **部署或升级**：
+   - **全新免安装部署**：新建目录（如 `D:\AgentVeil\`），把 `CloakBrowserManager-Go-v2.5.0-win64.exe` 放进去改名为 `CloakBrowserManager-Go.exe`，再把 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压到同级 `browser\` 目录即可；
+   - **老版本无损升级**：退出管理器后直接覆盖 `CloakBrowserManager-Go.exe` 和 `browser/` 即可，所有环境数据自动保留。
 2. **启动并创建环境**：双击打开管理器 → 点击 **「新建 Profile」**（或点击 **「从本地 Chrome 导入」** 一键迁移已有账号/Cookie）→ 可直接点 **「一键推荐配置」** 自动适配本机显卡/云电脑参数 → 按需填写代理 → 点击 **「启动」**。
    - 如需同时开多个环境省内存，在编辑页勾选 **共享底座（`shared_context`）**，开几个环境就只弹几个窗口，手工关窗自动回收。
 3. **接入 AI 客户端（MCP 一键接管）**：
