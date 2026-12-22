@@ -1,24 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# AgentVeil v2.4.3 — Linux -> Windows 11 Spoof Kit One-Click Setup
+# AgentVeil — Linux -> Windows 11 Spoof Kit One-Click Setup (Version-Independent)
 # Usage:
-#   bash setup-linux-win11-spoof.sh [--base-dir /opt/agentveil] [--install-binaries] [--skip-apt]
+#   bash setup-linux-win11-spoof.sh [--base-dir /opt/agentveil] [--install-binaries] [--version v2.5.0] [--skip-apt]
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BASE_DIR="/opt/agentveil"
 INSTALL_BINARIES=0
 SKIP_APT=0
-RELEASE_TAG="v2.4.3"
+RELEASE_TAG="latest"
+FALLBACK_TAG="v2.5.0"
 REPO="a17339529088/agentveil"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --base-dir) BASE_DIR="$2"; shift 2 ;;
     --install-binaries) INSTALL_BINARIES=1; shift ;;
+    --version) RELEASE_TAG="$2"; shift 2 ;;
     --skip-apt) SKIP_APT=1; shift ;;
     -h|--help)
-      echo "Usage: bash $0 [--base-dir /opt/agentveil] [--install-binaries] [--skip-apt]"
+      echo "Usage: bash $0 [--base-dir /opt/agentveil] [--install-binaries] [--version latest|v2.5.0] [--skip-apt]"
       exit 0
       ;;
     *) echo "Unknown arg: $1"; exit 1 ;;
@@ -75,7 +77,11 @@ if [[ -f "$SCRIPT_DIR/launch-win11-kernel.sh" ]]; then
 fi
 
 if [[ "$INSTALL_BINARIES" -eq 1 ]]; then
-  echo "=== [4/4] Downloading AgentVeil $RELEASE_TAG Linux x64 binaries ==="
+  if [[ "$RELEASE_TAG" == "latest" ]]; then
+    RESOLVED_TAG=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)
+    RELEASE_TAG="${RESOLVED_TAG:-$FALLBACK_TAG}"
+  fi
+  echo "=== [4/4] Downloading AgentVeil $RELEASE_TAG Linux binaries ==="
   ARCH=$(uname -m)
   if [[ "$ARCH" == "x86_64" ]]; then
     MGR_BIN="CloakBrowserManager-Go-${RELEASE_TAG}-linux-amd64"

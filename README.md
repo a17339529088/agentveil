@@ -35,13 +35,13 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包（`v2.5.0`）**<br>`CloakBrowserManager-Go-Setup-v2.5.0.exe` | **Windows 新老用户首选（内置管理器 + 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 259 MB | `447af0b3b2214c2a6cbc5ef2e0721da8c00da56d5b1728241281618710c1f1cd` |
-| **Windows 绿色免安装整合包（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 296 MB | `27039245fcfbbffb0981019f8fa37e1e472d7ef8f1cb6bf774d244d09492a684` |
+| **Windows 一键安装包（`v2.5.0`）**<br>`CloakBrowserManager-Go-Setup-v2.5.0.exe` | **Windows 新老用户首选（内置管理器 + 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 259 MB | `79f589f4d8f798a2419d5a63266a6ca6dce0fa7afebd38c677e8e55d2b884b11` |
+| **Windows 绿色免安装整合包（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 296 MB | `7bd2f976effcfb28903d0e4c9d2b3dd3b8ad1b6bc387707e7c4ba62087785c1d` |
 | **Windows 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` | **Windows 推荐（v2.5.0）**。新增 60fps Spring-Lerp AI 指针、点击涟漪、呼吸柔光框、顶部 HUD、15s 物理防抢占锁（`Esc` 瞬时解锁）、平滑贝塞尔移动与惯性滚轮滚动；完整保留无卡 WebGPU 对齐与原版 `MediaCapabilities` 行为 | 286 MB | `a89a43c9be93eb3c666e8a1deadee667d4d9638916a98704233e543cbafb5d23` |
 | **Linux x64 独立内核包（`v2.5.0`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.0）**。同步集成 60fps Aura AI 指针与平滑滚动/轨迹、WebGL 6/6 D3D11 对齐、WebGPU 桌面显卡对齐、HLSL、CSS 系统色/字体、Win11 键盘布局哈希与 SAPI 语音 | 203 MB | `174147628cf5d8284bc7257ac03ba69e57a7b5c6085a6bec93d730cdf20f1ad3` |
-| **Windows 管理器程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线、Chrome 一键导入及直读中文字体兜底（彻底防白页） | 25 MB | `ce2f812e1ee1ae59caf01b113a95ee785d4cd8ccc250ede44e1f74de85755aa6` |
-| **Linux x64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.0）**。常驻 CDP 长连接池、分组单窗口回收、紧凑快照与无卡 WebGPU 自动兜底 | 17 MB | `dc295faddd16e00fcfaa29fd1604229545ffac8066c7b9890448324c3d34be5b` |
-| **Linux ARM64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.0）**。同步包含常驻 CDP 长连接池、分组单窗口回收与紧凑快照优化 | 16 MB | `a7532bfacb23e38bba531bce6536dae1580c28457e698c7e2091cb8c79b571ed` |
+| **Windows 管理器程序（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-win64.exe` | **Windows 管理器推荐（v2.5.0）**。内置常驻 CDP 长连接池、事件驱动融合 `batch`、紧凑快照、前台窗口前置 + Tab 1 接管、共享底座单窗口闭环与手工关窗自动回收、Watch Mode / Live View 时间线、Chrome 一键导入及直读中文字体兜底（彻底防白页） | 26 MB | `5434ed6b32bcdefa30767997f7d97bebb10b7ebfcf0dc8fd36446e88e50660fe` |
+| **Linux x64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.0）**。常驻 CDP 长连接池、分组单窗口回收、紧凑快照与无卡 WebGPU 自动兜底 | 17 MB | `0652635bbc091e89d5e60fca9697610666bc13eeb9b6f37615ce93fbc72216a7` |
+| **Linux ARM64 管理器二进制（`v2.5.0`）**<br>`CloakBrowserManager-Go-v2.5.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.0）**。同步包含常驻 CDP 长连接池、分组单窗口回收与紧凑快照优化 | 16 MB | `86c76f9de097fa635c73f19c8ff4715e394ed9e029aeb65ded60b8702951b6ef` |
 
 > **说明**：
 > - **Windows 部署与升级**：新建目录（如 `D:\AgentVeil\`），将 `CloakBrowserManager-Go-v2.5.0-win64.exe` 放入目录并重命名为 `CloakBrowserManager-Go.exe`，将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压到同级 `browser\` 目录即可直接双击启动（老版本覆盖前先关闭运行中的浏览器与管理器，已有 Profile、代理池、Cookie 与授权状态全部无损保留）。
@@ -94,7 +94,7 @@ Get-FileHash .\CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip -Algo
 ## 文档导航
 
 - [安装与快速上手（Quick Start）](docs/quick-start.md)
-- [Linux 伪装 Windows 11 一键部署与全套依赖教程（v2.4.3）](docs/linux-win11-spoof-guide.md)
+- [Linux 伪装 Windows 11 一键部署与全套依赖教程](docs/linux-win11-spoof-guide.md)（字体包与套件永久托管于 [`assets`](https://github.com/a17339529088/agentveil/releases/tag/assets)）
 - [指纹满绿实战指南（Linux / Windows / 字体包配置）](docs/all-green-guide.md)
 - [Linux 服务器与多架构 Docker 部署指南（x86_64 & ARM64）](docs/linux-deploy.md)
 - [Android 端使用与激活指南（ARM64）](docs/android-guide.md)

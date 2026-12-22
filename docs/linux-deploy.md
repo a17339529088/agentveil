@@ -47,15 +47,16 @@ AgentVeil Linux 版采用**管理器 + 独立内核**解耦架构：
 mkdir -p /opt/agentveil/data && cd /opt/agentveil
 
 ARCH=$(uname -m)
+VER="v2.5.0"
 if [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
-  MGR_FILE="CloakBrowserManager-Go-v2.4.2-linux-arm64"
-  KERNEL_FILE="CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-arm64.tar.gz"
+  MGR_FILE="CloakBrowserManager-Go-${VER}-linux-arm64"
+  KERNEL_FILE="CloakBrowser-Kernel-Chromium-153.0.8010.27-${VER}-linux-arm64.tar.gz"
 else
-  MGR_FILE="CloakBrowserManager-Go-v2.4.2-linux-amd64"
-  KERNEL_FILE="CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-x64.tar.gz"
+  MGR_FILE="CloakBrowserManager-Go-${VER}-linux-amd64"
+  KERNEL_FILE="CloakBrowser-Kernel-Chromium-153.0.8010.27-${VER}-linux-x64.tar.gz"
 fi
 
-BASE="https://github.com/a17339529088/agentveil/releases/download/v2.4.2"
+BASE="https://github.com/a17339529088/agentveil/releases/download/${VER}"
 curl -fL "$BASE/$MGR_FILE" -o ./CloakBrowserManager
 curl -fL "$BASE/$KERNEL_FILE" -o "./$KERNEL_FILE"
 

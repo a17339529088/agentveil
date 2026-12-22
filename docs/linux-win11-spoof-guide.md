@@ -1,6 +1,6 @@
-# Linux 伪装 Windows 11 一键部署与全套依赖教程（v2.4.3）
+# Linux 伪装 Windows 11 一键部署与全套依赖教程
 
-本指南提供 **AgentVeil `v2.4.3` 在纯 Linux（VPS / Docker / WSL2 / Google Colab）上伪装 Windows 11** 所需的**全套开箱交付包**与**逐行可复制命令**。
+本指南提供 **AgentVeil（`v2.5.0+`）在纯 Linux（VPS / Docker / WSL2 / Google Colab）上伪装 Windows 11** 所需的**全套开箱交付包**与**逐行可复制命令**。
 
 ---
 
@@ -8,15 +8,15 @@
 
 在 Linux 上伪装 Windows 11，核心由两部分组成：
 
-1. **已编译进 `v2.4.3` 二进制的底层伪装能力**（无需任何额外 JSON 指纹池）：
-   - `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.3-linux-x64.tar.gz`（Chromium 153 内核）
-   - `CloakBrowserManager-Go-v2.4.3-linux-amd64`（管理器）
-   - 内置 8 项 `v2.4.3` 底层 C++ 对齐：WebGL1/2 D3D11 6/6 扩展对齐、`failIfMajorPerformanceCaveat` 放行、`WEBGL_debug_shaders` 真实 ANGLE HLSL、`MediaCapabilities` `powerEfficient: true`、WebGPU `DiscreteGPU` + `16384` + 去移动纹理 + SwiftShader LUID 修复（`virtual_machine: false`）、CSS 系统色/系统字体（`Segoe UI`）、Win11 键盘布局（精确哈希 `691e3845c85c202a1514b6fd7ef17065`）、Windows SAPI 语音（Microsoft David/Mark/Zira）。
-2. **宿主机侧字体隔离与启动脚本套件（已打包上传到 `v2.4.3` Release）**：
-   - **`AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz`**，内含：
+1. **已编译进二进制的底层伪装能力**（无需任何额外 JSON 指纹池）：
+   - `CloakBrowser-Kernel-Chromium-153.0.8010.27-<version>-linux-x64.tar.gz`（Chromium 153 内核）
+   - `CloakBrowserManager-Go-<version>-linux-amd64`（管理器）
+   - 内置 8 项底层 C++ 对齐：WebGL1/2 D3D11 6/6 扩展对齐、`failIfMajorPerformanceCaveat` 放行、`WEBGL_debug_shaders` 真实 ANGLE HLSL、`MediaCapabilities` `powerEfficient: true`、WebGPU `DiscreteGPU` + `16384` + 去移动纹理 + SwiftShader LUID 修复（`virtual_machine: false`）、CSS 系统色/系统字体（`Segoe UI`）、Win11 键盘布局（精确哈希 `691e3845c85c202a1514b6fd7ef17065`）、Windows SAPI 语音（Microsoft David/Mark/Zira）。
+2. **宿主机侧字体隔离与启动脚本套件（永久托管于 [`assets`](https://github.com/a17339529088/agentveil/releases/tag/assets) 静态资源包，不随版本清理变化）**：
+   - **`AgentVeil-Linux-Win11-Spoof-Kit.tar.gz`**，内含：
      - `fonts/win/`：**140 个真实物理机 Windows 11 提取的核心字体 + Emoji + UI 字体**（完整覆盖 FPJS / 各类风控站检测的全部 Win11 字体）
      - `win11-fonts.conf.template`：**Fontconfig 强隔离模板**（屏蔽 Linux 系统自带的 DejaVu / Noto / Liberation，并关闭 FreeType hinting 与子像素渲染特征）
-     - `setup-linux-win11-spoof.sh`：**一键安装脚本**（自动装 Xvfb/运行库、部署字体与 `win11-fonts.conf`、刷新 `fc-cache`，可选自动拉取 `v2.4.3` 内核与管理器）
+     - `setup-linux-win11-spoof.sh`：**一键安装脚本**（自动装 Xvfb/运行库、部署字体与 `win11-fonts.conf`、刷新 `fc-cache`，加 `--install-binaries` 自动拉取最新版内核与管理器）
      - `launch-win11-kernel.sh`：**独立内核一键启动脚本**（已预填全部实测通过的 SwiftShader + WebGPU + D3D11 GPU + WebRTC 防泄露参数）
 
 > 仓库内同步保留了脚本与模板源码：[`deploy/linux-win11-spoof/`](../deploy/linux-win11-spoof/)。
@@ -27,10 +27,10 @@
 
 ```bash
 # 1) 下载并解压 Linux -> Win11 一键伪装套件（含 140 个 Win11 字体 + 隔离配置 + 脚本）
-curl -fL "https://github.com/a17339529088/agentveil/releases/download/v2.4.3/AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz" -o /tmp/win11-spoof-kit.tar.gz
+curl -fL "https://github.com/a17339529088/agentveil/releases/download/assets/AgentVeil-Linux-Win11-Spoof-Kit.tar.gz" -o /tmp/win11-spoof-kit.tar.gz
 mkdir -p /tmp/win11-spoof-kit && tar -xzf /tmp/win11-spoof-kit.tar.gz -C /tmp/win11-spoof-kit
 
-# 2) 一键安装（加 --install-binaries 会自动顺便拉取 v2.4.3 内核与管理器到 /opt/agentveil）
+# 2) 一键安装（加 --install-binaries 会自动顺便拉取最新版内核与管理器到 /opt/agentveil）
 bash /tmp/win11-spoof-kit/setup-linux-win11-spoof.sh --base-dir /opt/agentveil --install-binaries
 
 # 3) 启动虚拟显示 Xvfb :99
@@ -66,7 +66,7 @@ curl -sS -X POST http://127.0.0.1:18817/mcp \
 ```bash
 %%bash
 set -euo pipefail
-curl -fL "https://github.com/a17339529088/agentveil/releases/download/v2.4.3/AgentVeil-Linux-Win11-Spoof-Kit-v2.4.3.tar.gz" -o /tmp/win11-spoof-kit.tar.gz
+curl -fL "https://github.com/a17339529088/agentveil/releases/download/assets/AgentVeil-Linux-Win11-Spoof-Kit.tar.gz" -o /tmp/win11-spoof-kit.tar.gz
 mkdir -p /tmp/win11-spoof-kit && tar -xzf /tmp/win11-spoof-kit.tar.gz -C /tmp/win11-spoof-kit
 
 bash /tmp/win11-spoof-kit/setup-linux-win11-spoof.sh --base-dir /content/agentveil --install-binaries

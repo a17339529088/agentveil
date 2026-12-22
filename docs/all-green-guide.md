@@ -60,10 +60,9 @@ FingerprintJS Pro 等新一代风控引擎会做**跨层一致性交叉校验**�
 如果你的 Linux 服务器确实需要运行 `os: "windows"` 画像，必须导入真实的 Windows 11 核心字体包（**严禁混入 macOS 字体如 `Arial Unicode MS`**，否则会直接暴露跨平台字体污染）。
 
 ### 1. 官方 Windows 11 核心字体包下载与校验
-已托管于 GitHub Releases（从真实物理机 Windows 11 提取，共 **119 个核心字体**，含 `seguiemj.ttf`、`segoeui*.ttf`、`calibri*.ttf`、`msgothic.ttc`、`simhei.ttf`、`MSUIGHUR.TTF`、`mingliub.ttc` 等）：
+永久托管于 [`assets`](https://github.com/a17339529088/agentveil/releases/tag/assets) 静态资源包（不随版本迭代变化，从真实物理机 Windows 11 提取，共 **140 个核心字体**，含 `seguiemj.ttf`、`segoeui*.ttf`、`calibri*.ttf`、`msgothic.ttc`、`simhei.ttf`、`MSUIGHUR.TTF`、`mingliub.ttc` 等）：
 
-- **下载地址**：[`av_win11_core_fonts.zip`](https://github.com/a17339529088/agentveil/releases/download/v2.4.2/av_win11_core_fonts.zip)（`68.6 MB`）
-- **SHA256**：`3676c846c00e59c443e77461570a63c095fb559cb2c496367df5dc7ab538e6b6`
+- **下载地址**：[`av_win11_core_fonts.zip`](https://github.com/a17339529088/agentveil/releases/download/assets/av_win11_core_fonts.zip)
 
 ### 2. 一键导入到 Linux 管理器
 
@@ -74,9 +73,9 @@ FingerprintJS Pro 等新一代风控引擎会做**跨层一致性交叉校验**�
 **方式 B：Linux 终端一行命令导入**
 ```bash
 mkdir -p /opt/agentveil/data/fonts/win
-curl -fL "https://github.com/a17339529088/agentveil/releases/download/v2.4.2/av_win11_core_fonts.zip" -o /tmp/av_win11_core_fonts.zip
+curl -fL "https://github.com/a17339529088/agentveil/releases/download/assets/av_win11_core_fonts.zip" -o /tmp/av_win11_core_fonts.zip
 unzip -o -j /tmp/av_win11_core_fonts.zip -d /opt/agentveil/data/fonts/win && rm -f /tmp/av_win11_core_fonts.zip
-ls /opt/agentveil/data/fonts/win | wc -l   # 应输出 119
+ls /opt/agentveil/data/fonts/win | wc -l   # 应输出 140
 ```
 
 ### 3. Linux 跑 Windows 画像的实测效果与已知边界
