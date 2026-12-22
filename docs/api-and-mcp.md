@@ -150,3 +150,26 @@ http://<LAN_IP>:45817/cdp/<profile_id>/json/version
 ```
 
 > 请携带请求头 `Authorization: Bearer <YOUR_LAN_TOKEN>`，且仅建议在受信任的局域网环境内开启，切勿直接暴露到公网。
+
+
+---
+
+## 专职浏览器子 Agent（AI 自动安装 · 模型自选 · 提速 3~5 倍）
+
+管理器本身**不内置任何 AI 模型、不需要填写第三方 LLM API Key**。为了让外部 AI 客户端（Antigravity / Claude Code / Cursor / OpenClaw）以接近内置浏览器的流畅度操控 AgentVeil，MCP 服务原生提供了可自动安装的**短上下文专职浏览器子 Agent 模板**（模型完全由调用者自己控制）：
+
+### 1. 自动安装方式（任选其一）
+- **AI 首次调用自动安装**：MCP `initialize.instructions` 已内置引导，AI 首次执行多步网页任务时会自动调用：
+  - 工具方式（兼容 100% MCP 客户端）：`system_manage(action="subagent_template", client="antigravity"|"claude-code"|"cursor"|"universal", model="flash"|"haiku")`
+  - MCP Prompt：`install_browser_subagent(client=..., model=...)`
+  - MCP Resource：`agentveil://subagent/browser-runner`、`agentveil://subagent/claude-code`、`agentveil://subagent/antigravity`、`agentveil://subagent/cursor`
+- **手工一键复制**：在管理器 Web 控制台「公网穿透与 MCP 鉴权」面板点击 **「复制专职浏览器子 Agent」**，或调用 `GET http://<HOST>:18817/api/mcp/subagent-template?client=claude-code&model=haiku`。
+
+### 2. 各客户端使用方式
+- **Antigravity**：用 `define_subagent(Name="agentveil-browser", EnableMCPTools=true, SystemPrompt=...)` 注册，再以 `invoke_subagent(TypeName="agentveil-browser", Model="flash", Prompt="...")` 委派任务；
+- **Claude Code**：保存为 `.claude/agents/agentveil-browser.md`（frontmatter `model: haiku` 可按需自改），主对话直接把网页任务交给 `agentveil-browser` 执行；
+- **Cursor**：保存为 `.cursor/rules/agentveil-browser.mdc`。
+
+### 3. 配套无损 MCP 提速参数
+- `browser_navigate`、`browser_act`、`browser_batch` 均支持 **`return_snapshot: true`**，动作完成后在同一回合直接带回最新紧凑层级语义树（保留区域/标题/表单结构，同名按钮精准消歧，LLM 往返回合直接减半）；
+- `browser_snapshot` 默认以紧凑模式返回（仅 6~15 KB，保留完整语义树；需原始完整 JSON 时传 `verbose: true`）。

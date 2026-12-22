@@ -68,6 +68,7 @@ Get-FileHash .\CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip -Algo
    - 在管理器左侧进入 **「Agent 与 CDP」**，复制本机或局域网 MCP 地址（默认 `http://127.0.0.1:18817/mcp`）；
    - 填入 Cursor / Claude Desktop / Antigravity / OpenClaw 的 MCP 配置即可直接让 AI 操作浏览器；
    - AI 运行时浏览器窗口自动前置并直接操作第 1 个标签页，带 60fps 矢量指针、柔光边框与物理防抢占锁；**人工随时按 `Esc` 即可立刻解锁接管**，也可以在 **Live View** 里开启 **Watch Mode 高危护栏** 或随时中途插话纠偏。
+   - **进阶提速（推荐，快 3~5 倍且模型自选）**：MCP 内置了专职短上下文浏览器子 Agent 模板（管理器不内置 AI、不收 API Key）。首次让 AI 操控浏览器时，AI 会按 MCP 指令自动通过 `system_manage(action="subagent_template")` 或 MCP Prompt `install_browser_subagent` 安装到你的客户端（Antigravity / Claude Code / Cursor），由你自选快模型（如 `flash` / `haiku`）配合 `return_snapshot: true` + `browser_batch` 极速执行；也可以在管理器界面点击 **「复制专职浏览器子 Agent」** 手动复制。
 
 ### 2. Linux 服务器端（VPS / Docker / WSL2）
 1. **下载管理器与内核并解压**：
