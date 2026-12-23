@@ -36,13 +36,13 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包（`v2.5.1`）**<br>`CloakBrowserManager-Go-Setup-v2.5.1.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 258 MB | `36db3a39dcb85c1f2123694a0f68fed4f00b54d03aa33c524e02568c10a55c24` |
-| **Windows 绿色免安装整合包（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 295 MB | `f721497234931d5d0dee5d54de43c3d36acc0dfcebb027516294569a68cdc959` |
+| **Windows 一键安装包（`v2.5.1`）**<br>`CloakBrowserManager-Go-Setup-v2.5.1.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 258 MB | `acd1408ed9188a6c91093cbc050290546a6d5ae0262d9ddb17db0b0895ae60f5` |
+| **Windows 绿色免安装整合包（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 295 MB | `23b4583dad7195e4ec8ae19872030b8ce06f62ba65dcb05ee64f2e89e0539402` |
 | **Windows 独立内核包（`v2.5.1`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.1-win64.zip` | **Windows 推荐（v2.5.1）**。多环境一致性、字体显示与兼容性全面优化，完整保留 60fps 视觉指针与物理防抢占锁 | 286 MB | `fa3eff3857f02504d0d2f665f14da552774a1906637618022f6590348ecce7a1` |
 | **Linux x64 独立内核包（`v2.5.1`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.1-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.1）**。同步全量 `v2.5.1` 优化与 60fps 视觉指针，适配桌面与无卡云服务器环境 | 175 MB | `21df3dff95fe351ccc22255f97c13cdd071badfa613b73c6fd827a6aa792beca` |
-| **Windows 管理器程序（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-win64.exe` | **Windows 管理器推荐（v2.5.1）**。支持智能输入模式、硬件配置自动分配与外部配置幂等导入，优化多开与 AI 操作体验 | 24 MB | `e3a52996682a950278ea67bd569c31d4379a4bb8b38500ab152ec2f1fc04b0aa` |
-| **Linux x64 管理器二进制（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.1）**。同步全量 `v2.5.1` 功能 | 16 MB | `dc6a8e3054e95a7d712cf3c5e97c779df7bc494cbfc107b46ec1190fd51be217` |
-| **Linux ARM64 管理器二进制（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.1）**。同步全量 `v2.5.1` 功能 | 15 MB | `c0f88b9f384c6ef6c6f6cd1a7bbc25e5fbba4f25b680e054b8545502bfb2f1c9` |
+| **Windows 管理器程序（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-win64.exe` | **Windows 管理器推荐（v2.5.1）**。支持智能输入模式、硬件配置自动分配与外部配置幂等导入，优化多开与 AI 操作体验 | 24 MB | `286706c2c3b800f48061eca3e07da7b181847526b698c7f190389dcbe617f974` |
+| **Linux x64 管理器二进制（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.1）**。同步全量 `v2.5.1` 功能 | 16 MB | `5fddecdb886ed81c845fcb4729ae32f2b6e55849817b18bc36860f624917bf7a` |
+| **Linux ARM64 管理器二进制（`v2.5.1`）**<br>`CloakBrowserManager-Go-v2.5.1-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.1）**。同步全量 `v2.5.1` 功能 | 15 MB | `e8da33090ccf604f60464311746ca37fd960837401ebd8f9be8b912223fcb0c8` |
 
 > **说明**：
 > - **Windows 部署与升级**：新建目录（如 `D:\AgentVeil\`），将 `CloakBrowserManager-Go-v2.5.0-win64.exe` 放入目录并重命名为 `CloakBrowserManager-Go.exe`，将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.0-win64.zip` 解压到同级 `browser\` 目录即可直接双击启动（老版本覆盖前先关闭运行中的浏览器与管理器，已有 Profile、代理池、Cookie 与授权状态全部无损保留）。
