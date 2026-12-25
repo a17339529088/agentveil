@@ -1,11 +1,13 @@
-# Linux 服务器部署与排障指南（x86_64 & ARM64 · `v2.4.2`）
+# Linux 服务器部署与排障指南（x86_64 & ARM64 · `v2.5.2`）
 
 AgentVeil Linux 版采用**管理器 + 独立内核**解耦架构：
-- **管理器**：静态零依赖单文件（`CloakBrowserManager-Go-v2.4.2-linux-amd64` / `linux-arm64`），无桌面依赖，自带完整 WebUI、REST API、原生 MCP Server、共享底座省内存模式与内置 Cloudflare Tunnel 公网穿透；
-- **浏览器内核**：基于 Debian sysroot 编译的通用 **Chromium 153.0.8010.27** 内核（`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.4.2-linux-x64.tar.gz` / `linux-arm64.tar.gz`），通吃 Ubuntu 20.04+ / Debian 11+ / Rocky Linux 9 / CentOS Stream 9 / Docker / 无桌面云服务器。
+- **管理器**：静态零依赖单文件（`CloakBrowserManager-Go-v2.5.2-linux-amd64` / `linux-arm64`），无桌面依赖，自带完整 WebUI、**全景任务视图墙**、**页内零弹窗实时观察与人工接管（支持 WebRTC H.264 与低延迟直连）**、REST API、原生 MCP Server、共享底座省内存模式与内置 Cloudflare Tunnel 公网穿透；
+- **浏览器内核**：基于 Debian sysroot 编译的通用 **Chromium 153.0.8010.27** 内核（`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-linux-x64.tar.gz` / `linux-arm64.tar.gz`），通吃 Ubuntu 20.04+ / Debian 11+ / Rocky Linux 9 / CentOS Stream 9 / Docker / 无显卡云服务器。
 
-> **⚠️ 最常见的坑（必读）**：
-> 无桌面 Linux 服务器 / Docker 容器上，**必须先启动 `Xvfb :99` 虚拟屏幕，并在启动管理器时带上 `DISPLAY=:99`**；否则浏览器无法初始化图形显示，点击“启动环境”会直接失败。下面提供的一键脚本已自动处理这一步。
+> **🎉 `v2.5.2` 重大升级：日常无头运营已彻底告别 VNC / Xvfb！**
+> - 开启 Profile 的**无头模式**后，无桌面 Linux 服务器与 Docker 容器可直接启动并稳定运行，**无需安装和常驻 VNC / noVNC / Xvfb 虚拟桌面**；
+> - 需要人工观察或介入时，直接在 Web 控制台点击顶部 **「⊞ 全景墙」** → 点击任意环境即可在页内实时观察、主动接管、中文输入与多标签切换（无显卡服务器自动启用软件 H.264 / 低延迟流，平时不看 0 编码占用）。
+> - 仅当极少数站点强制要求非无头有头窗口时，才需要按下方可选步骤启动 `Xvfb :99` + `DISPLAY=:99`。
 >
 > **✅ 想要 FPJS 全绿？** 请同步阅读 [指纹满绿实战指南（All-Green Guide）](all-green-guide.md)（包含 Linux 原生满绿配置与 Windows 11 核心字体包下载）。
 
@@ -39,7 +41,7 @@ AgentVeil Linux 版采用**管理器 + 独立内核**解耦架构：
     google-noto-sans-cjk-ttc xorg-x11-server-Xvfb curl
   ```
 
-### 第 2 步：下载 `v2.4.2` 管理器与内核并放到同一目录
+### 第 2 步：下载 `v2.5.2` 管理器与内核并放到同一目录
 
 自动识别 `x86_64` / `aarch64` 架构并一键下载解压：
 
@@ -47,7 +49,7 @@ AgentVeil Linux 版采用**管理器 + 独立内核**解耦架构：
 mkdir -p /opt/agentveil/data && cd /opt/agentveil
 
 ARCH=$(uname -m)
-VER="v2.5.0"
+VER="v2.5.2"
 if [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
   MGR_FILE="CloakBrowserManager-Go-${VER}-linux-arm64"
   KERNEL_FILE="CloakBrowser-Kernel-Chromium-153.0.8010.27-${VER}-linux-arm64.tar.gz"
