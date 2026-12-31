@@ -37,14 +37,14 @@
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包（`v2.6.0`）**<br>`AgentVeil-Manager-Setup-v2.6.0.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本自动兼容保留原有 Profile、代理与 Cookie | 260 MB | `6f2b6f83923eaac593c52026787ab1507d58206629e60a76ccec9239e1b890c3` |
-| **Windows 绿色免安装整合包（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `AgentVeil-Manager.exe` 启动，免安装、可放任意目录或 U 盘 | 297 MB | `c2d2dbfdea49c85aadbb6d717e91765c0f6154742a3a081cb4f056a2f9dca97a` |
+| **Windows 一键安装包（`v2.6.0`）**<br>`AgentVeil-Manager-Setup-v2.6.0.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本自动兼容保留原有 Profile、代理与 Cookie | 260 MB | `2b9b2744409900902d67bcda55ea513162301b96abfd38c2012d50d0c12dec50` |
+| **Windows 绿色免安装整合包（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `AgentVeil-Manager.exe` 启动，免安装、可放任意目录或 U 盘 | 297 MB | `be0722a21498ca349953ed001c1e3cbb3cf43199d921537aedf8a42e8c379640` |
 | **Windows 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-win64.zip` | **Windows 推荐（v2.6.0）**。无头模式几何与窗口表现全面贴合真桌面，优化实时画面流畅度，完整保留 60fps 视觉指针与物理防抢占锁 | 285 MB | `e3109fb2dc845c787a2a1202aa26c42443eb6ec94758534cc57e3e0d2a2b560b` |
 | **Linux x64 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.6.0）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配桌面与无卡云服务器 | 175 MB | `01624eec18fc850412ebe7a44bad25c23553017e2fa2a074a62254dd5dcafbc4` |
 | **Linux ARM64 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-linux-arm64.tar.gz` | **Linux ARM64 推荐（v2.6.0）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配 ARM64 桌面与无卡云服务器 | 178 MB | `88ba85869260f27b34c259412fe7108dfa4701f2ad747ce7ac49ecf686a5565b` |
-| **Windows 管理器程序（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64.exe` | **Windows 管理器推荐（v2.6.0）**。全面统一 `AgentVeil-Manager` 品牌命名，含无头全景墙、页内接管与全量新特性 | 30 MB | `6a1800ff0a8d34df44706a9d34a22f6f66c589f65c6c03822bb09e94ce3bd426` |
-| **Linux x64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 22 MB | `237e5215a684c32749795f41b5015f07053f7cdba247664b2e74a8e69e8dad00` |
-| **Linux ARM64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 20 MB | `2ae64f33ecdacb462ca04a4fd0b376bf01623cf7e083df07d86bc89141d5e19b` |
+| **Windows 管理器程序（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64.exe` | **Windows 管理器推荐（v2.6.0）**。全面统一 `AgentVeil-Manager` 品牌命名，含无头全景墙、页内接管与全量新特性 | 30 MB | `78b1ad5143c604c3791d698a152ef8dc220d8b5e5f4fdb4c80df2858efbe0244` |
+| **Linux x64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 22 MB | `018d7893b418b9d25ba3d5a911448abcbd4a411bfe95c6040227d95353327cb1` |
+| **Linux ARM64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 20 MB | `74376fb954dfbbb9025daadc122513286c3082cd97c66a36a5c03f646ab97b9d` |
 
 > **说明**：
 > - **Windows 部署与升级**：新建目录（如 `D:\AgentVeil\`），将 `CloakBrowserManager-Go-v2.5.2-win64.exe` 放入目录并重命名为 `CloakBrowserManager-Go.exe`，将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-win64.zip` 解压到同级 `browser\` 目录即可直接双击启动（老版本覆盖前先关闭运行中的浏览器与管理器，已有 Profile、代理池、Cookie 与授权状态全部无损保留）。
