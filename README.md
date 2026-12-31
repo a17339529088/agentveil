@@ -8,7 +8,7 @@
 
 基于 **Chromium 153** 最新内核 · 原生 **MCP 协议（stdio / 局域网 HTTP）** · 多环境指纹隔离 · 局域网多机协作
 
-[立即下载 v2.5.2](https://github.com/a17339529088/agentveil/releases/tag/v2.5.2) · [快速上手](docs/quick-start.md) · [Linux 伪装 Win11 一键套件](docs/linux-win11-spoof-guide.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux KVM Win11 方案](docs/LINUX_WIN11_KVM_DEPLOY.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
+[立即下载 v2.6.0](https://github.com/a17339529088/agentveil/releases/tag/v2.6.0) · [快速上手](docs/quick-start.md) · [Linux 伪装 Win11 一键套件](docs/linux-win11-spoof-guide.md) · [指纹满绿指南](docs/all-green-guide.md) · [Linux KVM Win11 方案](docs/LINUX_WIN11_KVM_DEPLOY.md) · [Linux 部署指南](docs/linux-deploy.md) · [Android 指南](docs/android-guide.md) · [独立内核对接](docs/kernel-cli.md) · [API & MCP 接入](docs/api-and-mcp.md) · [常见问题](docs/faq.md) · [加入 QQ 交流群](https://qm.qq.com/q/fYVnZzDIuO)
 
 </div>
 
@@ -31,20 +31,20 @@
 
 ---
 
-## 下载与校验（最新版 `v2.5.2`）
+## 下载与校验（最新版 `v2.6.0`）
 
-所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.5.2`)](https://github.com/a17339529088/agentveil/releases/tag/v2.5.2)）：
+所有正式交付包均托管在 GitHub Releases（最新版见 [Releases (`v2.6.0`)](https://github.com/a17339529088/agentveil/releases/tag/v2.6.0)）：
 
 | 交付包 | 适用平台与场景 | 大小 | SHA256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 一键安装包（`v2.5.2`）**<br>`CloakBrowserManager-Go-Setup-v2.5.2.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本直接覆盖安装无损保留所有 Profile、代理与 Cookie | 260 MB | `b6d2f683495e58302a0ce78e68df072f879f430e56a91271b33d7f3f0e61e1c9` |
-| **Windows 绿色免安装整合包（`v2.5.2`）**<br>`CloakBrowserManager-Go-v2.5.2-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `CloakBrowserManager-Go.exe` 启动，免安装、可放任意目录或 U 盘 | 297 MB | `58275f17f37d5081f1e312d19dbffc9be56d74ccd4312326f8249fbdb619da06` |
-| **Windows 独立内核包（`v2.5.2`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-win64.zip` | **Windows 推荐（v2.5.2）**。无头模式几何与窗口表现全面贴合真桌面，优化实时画面流畅度，完整保留 60fps 视觉指针与物理防抢占锁 | 285 MB | `581a6fb948508496c9fffe163434683849db28687e7092e97b6005f4bd93d0bc` |
-| **Linux x64 独立内核包（`v2.5.2`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.5.2）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配桌面与无卡云服务器 | 175 MB | `adaa7cd8a864751cecdc31250f6031a259e4abdb70879aa4c1a0afe1af387809` |
-| **Linux ARM64 独立内核包（`v2.5.2`）**<br>`CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-linux-arm64.tar.gz` | **Linux ARM64 推荐（v2.5.2）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配 ARM64 桌面与无卡云服务器 | 178 MB | `76c65f4527fac1e9a2db2f8bff9bb2a3f8458f548960775c94c453d201cc104e` |
-| **Windows 管理器程序（`v2.5.2`）**<br>`CloakBrowserManager-Go-v2.5.2-win64.exe` | **Windows 管理器推荐（v2.5.2）**。新增无头全景任务视图墙、页内零弹窗接管、多开原生缩放与网格推荐、代理多格式识别 | 30 MB | `db8a4dd4888c3f81c3e9716f51226bcd46fe25f357b64b18a8a4fda7ebed0660` |
-| **Linux x64 管理器二进制（`v2.5.2`）**<br>`CloakBrowserManager-Go-v2.5.2-linux-amd64` | **Linux x86_64 管理器推荐（v2.5.2）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.5.2` 功能 | 22 MB | `c72ef89ea70eb5fbddb3614b98734a35345e514abb4ea1fe71102aa5744bb454` |
-| **Linux ARM64 管理器二进制（`v2.5.2`）**<br>`CloakBrowserManager-Go-v2.5.2-linux-arm64` | **Linux ARM64 管理器推荐（v2.5.2）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.5.2` 功能 | 20 MB | `0c97f056c6abbedfe4b2b0fbfa07b9ba3fe8b67507649b8e23176d55aaf22749` |
+| **Windows 一键安装包（`v2.6.0`）**<br>`AgentVeil-Manager-Setup-v2.6.0.exe` | **Windows 新老用户首选（内置管理器 + Chromium 153 内核）**。双击下一步一键安装并创建桌面快捷方式，老版本自动兼容保留原有 Profile、代理与 Cookie | 260 MB | `39e2cb9cb435f96dca7b099c7a1d101dd098e050a85cc3357e6c253079378746` |
+| **Windows 绿色免安装整合包（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64-portable.zip` | **Windows 绿色版（内置管理器 + Chromium 153 内核）**。解压后直接双击 `AgentVeil-Manager.exe` 启动，免安装、可放任意目录或 U 盘 | 297 MB | `75c1892fccf350d83aa2264138eb84dd897d81fc623d8dd2833f6af899b9ccd6` |
+| **Windows 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-win64.zip` | **Windows 推荐（v2.6.0）**。无头模式几何与窗口表现全面贴合真桌面，优化实时画面流畅度，完整保留 60fps 视觉指针与物理防抢占锁 | 285 MB | `581a6fb948508496c9fffe163434683849db28687e7092e97b6005f4bd93d0bc` |
+| **Linux x64 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-linux-x64.tar.gz` | **Linux x86_64 推荐（v2.6.0）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配桌面与无卡云服务器 | 175 MB | `adaa7cd8a864751cecdc31250f6031a259e4abdb70879aa4c1a0afe1af387809` |
+| **Linux ARM64 独立内核包（`v2.6.0`）**<br>`AgentVeil-Kernel-Chromium-153.0.8010.27-v2.6.0-linux-arm64.tar.gz` | **Linux ARM64 推荐（v2.6.0）**。同步无头桌面一致化与实时流提速，日常无头运营免 VNC / Xvfb，适配 ARM64 桌面与无卡云服务器 | 178 MB | `76c65f4527fac1e9a2db2f8bff9bb2a3f8458f548960775c94c453d201cc104e` |
+| **Windows 管理器程序（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-win64.exe` | **Windows 管理器推荐（v2.6.0）**。全面统一 `AgentVeil-Manager` 品牌命名，含无头全景墙、页内接管与全量新特性 | 30 MB | `6a1800ff0a8d34df44706a9d34a22f6f66c589f65c6c03822bb09e94ce3bd426` |
+| **Linux x64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-amd64` | **Linux x86_64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 22 MB | `237e5215a684c32749795f41b5015f07053f7cdba247664b2e74a8e69e8dad00` |
+| **Linux ARM64 管理器二进制（`v2.6.0`）**<br>`AgentVeil-Manager-v2.6.0-linux-arm64` | **Linux ARM64 管理器推荐（v2.6.0）**。内置全景墙 + WebRTC H.264 接管与全量 `v2.6.0` 功能 | 20 MB | `2ae64f33ecdacb462ca04a4fd0b376bf01623cf7e083df07d86bc89141d5e19b` |
 
 > **说明**：
 > - **Windows 部署与升级**：新建目录（如 `D:\AgentVeil\`），将 `CloakBrowserManager-Go-v2.5.2-win64.exe` 放入目录并重命名为 `CloakBrowserManager-Go.exe`，将 `CloakBrowser-Kernel-Chromium-153.0.8010.27-v2.5.2-win64.zip` 解压到同级 `browser\` 目录即可直接双击启动（老版本覆盖前先关闭运行中的浏览器与管理器，已有 Profile、代理池、Cookie 与授权状态全部无损保留）。
